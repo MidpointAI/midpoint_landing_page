@@ -109,7 +109,7 @@ export default function ResourcesPage() {
                     <SiteLink className="textlink" href="/resources#job-checklist">
                       Check your job file <ArrowRight />
                     </SiteLink>
-                    <SiteLink href="/brief" className="textlink">
+                    <SiteLink href="/one-pager" className="textlink">
                       Print the one-page checklist <ArrowRight />
                     </SiteLink>{" "}
                     <SiteLink href="/resources/proper-risk-transfer" className="textlink">
