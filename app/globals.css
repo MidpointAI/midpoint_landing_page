@@ -1,255 +1,52 @@
+/* Order matters: Tailwind utilities still win over the site styles. */
+@layer theme, base, site, components, utilities;
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Enable class-based dark mode for Tailwind v4 */
+/* The Forest & Cream design. Colors, type and spacing live in forest.css. */
+@import "./styles/base.css" layer(site);
+@import "./styles/one-pager.css" layer(site);
+@import "./styles/consultation.css" layer(site);
+@import "./styles/results.css" layer(site);
+@import "./styles/comparator.css" layer(site);
+@import "./styles/editorial.css" layer(site);
+@import "./styles/resources.css" layer(site);
+@import "./styles/forest.css" layer(site);
+
+/* The site is light only. This keeps `dark:` utilities from following the OS. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* =============================================
-   GLOBAL SCROLLBAR HIDING & SMOOTH SCROLL
-   ============================================= */
-html {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  scroll-behavior: smooth;
-}
-
-html::-webkit-scrollbar {
-  display: none;
-}
-
-/* Brand accent — the lime in the logo (#C9FF64). Every green on the site
-   derives from this hue; only lightness changes between themes for contrast. */
+/* Tokens for the Tailwind and shadcn pages (legal, risk transfer, checkout). */
 :root {
-  --accent-hue: 126;
-}
-
-:root,
-.light {
   color-scheme: light;
-  --background: oklch(0.982 0.004 95);
-  --foreground: oklch(0.19 0.01 120);
-  --card: oklch(0.996 0.002 95);
-  --card-foreground: oklch(0.19 0.01 120);
-  --popover: oklch(0.996 0.002 95);
-  --popover-foreground: oklch(0.19 0.01 120);
-  --primary: oklch(0.5 0.16 var(--accent-hue));
-  --primary-foreground: oklch(0.98 0.004 95);
-  --secondary: oklch(0.955 0.006 120);
-  --secondary-foreground: oklch(0.23 0.01 120);
-  --muted: oklch(0.955 0.004 115);
-  --muted-foreground: oklch(0.44 0.01 120);
-  --accent: var(--primary);
-  --accent-foreground: var(--primary-foreground);
-  --destructive: oklch(0.57 0.22 28);
-  --destructive-foreground: oklch(0.98 0.004 95);
-  --border: oklch(0.89 0.008 118);
-  --input: oklch(0.89 0.008 118);
-  --ring: var(--primary);
-  --radius: 0.75rem;
-  --chart-1: var(--primary);
-  --chart-2: oklch(0.55 0.13 200);
-  --chart-3: oklch(0.48 0.18 255);
-  --chart-4: oklch(0.58 0.16 70);
-  --chart-5: var(--destructive);
-}
-
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.1 0.005 130);
-  --foreground: oklch(0.965 0.004 95);
-  --card: oklch(0.17 0.008 130);
-  --card-foreground: oklch(0.965 0.004 95);
-  --popover: oklch(0.17 0.008 130);
-  --popover-foreground: oklch(0.965 0.004 95);
-  --primary: oklch(0.933 0.19 var(--accent-hue));
-  --primary-foreground: oklch(0.1 0.005 130);
-  --secondary: oklch(0.215 0.006 128);
-  --secondary-foreground: oklch(0.94 0.004 95);
-  --muted: oklch(0.215 0.006 128);
-  --muted-foreground: oklch(0.72 0.006 110);
-  --accent: var(--primary);
-  --accent-foreground: var(--primary-foreground);
-  --destructive: oklch(0.63 0.24 27);
-  --destructive-foreground: oklch(0.965 0.004 95);
-  --border: oklch(0.27 0.008 128);
-  --input: oklch(0.27 0.008 128);
-  --ring: var(--primary);
-  --radius: 0.75rem;
-  --chart-1: var(--primary);
-  --chart-2: oklch(0.7 0.13 200);
-  --chart-3: oklch(0.62 0.21 255);
-  --chart-4: oklch(0.75 0.18 70);
-  --chart-5: var(--destructive);
-}
-
-:root,
-.light,
-.dark {
-  --sidebar-background: var(--background);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
-  --background-secondary: color-mix(in oklch, var(--background) 88%, var(--card) 12%);
-  --surface: color-mix(in oklch, var(--card) 92%, var(--primary) 8%);
-  --surface-strong: color-mix(in oklch, var(--card) 82%, var(--primary) 18%);
-  --border-hover: color-mix(in oklch, var(--border) 55%, var(--foreground) 45%);
-  --hero-shimmer: color-mix(in oklch, var(--foreground) 20%, transparent);
-  --hero-shimmer-strong: color-mix(in oklch, var(--foreground) 32%, transparent);
-  --footer-background: color-mix(in oklch, var(--background) 85%, var(--primary) 15%);
-  --footer-background-strong: color-mix(in oklch, var(--background) 72%, var(--foreground) 28%);
-  --footer-muted: color-mix(in oklch, var(--foreground) 66%, transparent);
-  --footer-border: color-mix(in oklch, var(--border) 60%, var(--primary) 40%);
-  --shader-bg: color-mix(in oklch, var(--background) 98%, var(--primary) 2%);
-  --shader-1: color-mix(in oklch, var(--background) 92%, var(--primary) 8%);
-  --shader-2: color-mix(in oklch, var(--background) 82%, var(--primary) 18%);
-  --shader-3: color-mix(in oklch, var(--background) 68%, var(--primary) 32%);
-  --shader-4: color-mix(in oklch, var(--background) 50%, var(--primary) 50%);
-  --shader-5: color-mix(in oklch, var(--background) 30%, var(--primary) 70%);
-  --shader-6: var(--primary);
-}
-
-/* =============================================
-   PAGE SHELL
-   One site width (aligned with the navbar), one reading width for
-   long-form pages, and one vertical rhythm for stacked sections.
-   ============================================= */
-@utility container-site {
-  margin-inline: auto;
-  width: 100%;
-  max-width: var(--container-7xl);
-  padding-inline: --spacing(6);
-}
-
-@utility container-prose {
-  margin-inline: auto;
-  width: 100%;
-  max-width: var(--container-3xl);
-  padding-inline: --spacing(6);
-}
-
-@utility section-y {
-  @apply py-20 md:py-28;
-}
-
-/* Page rails: two hairlines at the site container's edges, running the full
-   height of the page, so every section reads as a cell in one structure.
-   Shown only once the viewport is wider than the container, where they have
-   somewhere to be. Mounted once in SiteChrome. */
-.page-rails {
-  position: fixed;
-  inset-block: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(100%, var(--container-7xl));
-  border-inline: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
-  pointer-events: none;
-  z-index: 10;
-  display: none;
-}
-@media (min-width: 84rem) {
-  .page-rails {
-    display: block;
-  }
-}
-
-/* A hairline across the top of a section, spanning rail to rail rather than
-   the whole viewport. Replaces whitespace-only section boundaries. */
-.section-rule {
-  position: relative;
-}
-.section-rule::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(100%, var(--container-7xl));
-  height: 1px;
-  background: var(--border);
-}
-
-/* Two text measures, and only two: body copy inside a column, and a
-   section intro that sits alone above a grid. */
-@utility measure-column {
-  max-width: 28rem;
-}
-@utility measure-intro {
-  max-width: 40rem;
-}
-
-/* =============================================
-   TYPE SCALE
-   DM Sans for everything. One display size for heroes, four heading
-   levels, and one eyebrow label style. Colour is left to the call site.
-   ============================================= */
-@utility heading-display {
-  @apply text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold leading-[0.95] tracking-tight;
-}
-@utility heading-1 {
-  @apply text-4xl md:text-5xl font-semibold tracking-tight;
-}
-@utility heading-2 {
-  @apply text-3xl md:text-4xl font-semibold tracking-tight;
-}
-@utility heading-3 {
-  @apply text-xl md:text-2xl font-semibold tracking-tight;
-}
-@utility heading-4 {
-  @apply text-sm font-semibold;
-}
-@utility eyebrow {
-  @apply text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground;
-}
-/* The label above a section heading takes the accent, so sections read as
-   owned. Labels inside components (chips, cards, menus) keep `eyebrow`. */
-@utility eyebrow-accent {
-  @apply text-xs font-medium uppercase tracking-[0.2em] text-primary;
-}
-
-/* Widow/orphan prevention (Chrome 117+, Firefox 121+, Safari 17.5+). */
-p, li, h1, h2, h3, h4, h5, h6 {
-  text-wrap: pretty;
-}
-
-/* Clip-mask text reveal: wrap a line, animate the inner block up into view. */
-.text-reveal-line {
-  overflow: hidden;
-  display: block;
-}
-
-/* Selection highlight - theme responsive */
-::selection {
-  background: color-mix(in oklch, var(--primary) 35%, transparent);
-  color: var(--foreground);
-}
-
-::-moz-selection {
-  background: color-mix(in oklch, var(--primary) 35%, transparent);
-  color: var(--foreground);
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: var(--paper-light);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-light);
+  --popover-foreground: var(--ink);
+  --primary: var(--deep);
+  --primary-foreground: var(--buttonInk);
+  --secondary: var(--sage);
+  --secondary-foreground: var(--ink);
+  --muted: var(--sage);
+  --muted-foreground: var(--copy);
+  --accent: var(--deep);
+  --accent-foreground: var(--buttonInk);
+  --destructive: oklch(0.5 0.18 28);
+  --destructive-foreground: var(--buttonInk);
+  --border: var(--mist);
+  --input: var(--mist);
+  --ring: var(--deep);
+  --radius: 0.25rem;
+  --background-secondary: var(--sage);
+  --surface: var(--sage);
+  --border-hover: color-mix(in srgb, var(--mist) 55%, var(--ink) 45%);
 }
 
 @theme inline {
-  --animate-cell-ripple: cell-ripple var(--duration, 200ms) ease-out none 1
-    var(--delay, 0ms);
-
-  @keyframes cell-ripple {
-    0% {
-      opacity: 0.6;
-    }
-    50% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0.6;
-    }
-  }
-
-  /* Core colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -262,8 +59,6 @@ p, li, h1, h2, h3, h4, h5, h6 {
   --color-muted-foreground: var(--muted-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
-
-  /* UI elements */
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -271,487 +66,61 @@ p, li, h1, h2, h3, h4, h5, h6 {
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-
-  /* Extended/derived colors */
   --color-background-secondary: var(--background-secondary);
   --color-surface: var(--surface);
   --color-border-hover: var(--border-hover);
-
-  /* Sidebar colors */
-  --color-sidebar-background: var(--sidebar-background);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-
-  /* Design tokens */
-  --radius: var(--radius);
-  --font-sans: var(--font-dm-sans);
-  --font-mono: var(--font-dm-mono);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  /* Radius scale on whole pixels: 8 / 8 / 12 / 16 / 20 / 24 / 32. */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.5rem;
+  --font-sans: var(--sans);
+  --font-serif: var(--serif);
+  --font-mono: ui-monospace, monospace;
+  --radius-sm: 3px;
+  --radius-md: 3px;
   --radius-lg: var(--radius);
-  --radius-xl: 1rem;
-  --radius-2xl: 1.25rem;
-  --radius-3xl: 1.5rem;
-  --radius-4xl: 2rem;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
 }
 
-html,
-body {
-  background: var(--background);
-  color: var(--foreground);
+/* Page shell and type helpers for those same pages. */
+@utility container-site {
+  margin-inline: auto;
+  width: var(--width);
 }
-
-/* Custom Scrollbar - Hidden globally, see html rule above */
-
-/* ============================================
-   GPU-ACCELERATED ANIMATIONS
-   Using transform and opacity only for performance
-   ============================================ */
-
-/* Film Grain Animation - SLOWED DOWN from 0.5s to 3s for performance */
-@keyframes grain {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  25% { transform: translate3d(-5%, -10%, 0); }
-  50% { transform: translate3d(-15%, 5%, 0); }
-  75% { transform: translate3d(7%, -15%, 0); }
-}
-
-.animate-grain {
-  animation: grain 3s steps(4) infinite;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-/* Mouse Scroll Indicator Animation */
-@keyframes mouse-scroll {
-  0% {
-    opacity: 1;
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(-50%, 16px, 0);
-  }
-}
-
-.animate-mouse-scroll {
-  animation: mouse-scroll 1.5s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-/* Subtle Bounce for Chevron */
-@keyframes bounce-subtle {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0.6;
-  }
-  50% {
-    transform: translate3d(0, 3px, 0);
-    opacity: 1;
-  }
-}
-
-.animate-bounce-subtle {
-  animation: bounce-subtle 1.5s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-/* Legacy Scroll Line Animation */
-@keyframes scroll-line {
-  0%, 100% { top: -32px; opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { top: 64px; opacity: 0; }
-}
-
-.animate-scroll-line {
-  animation: scroll-line 1.5s ease-in-out infinite;
-}
-
-/* Scan Animation */
-@keyframes scan {
-  0% { transform: translate3d(0, 0, 0); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translate3d(0, 100%, 0); opacity: 0; }
-}
-
-.animate-scan {
-  animation: scan 3s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-/* Float Animation */
-@keyframes float {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -20px, 0); }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Float Delayed Animation */
-@keyframes float-delayed {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -15px, 0); }
-}
-
-.animate-float-delayed {
-  animation: float-delayed 7s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Dash Animation */
-@keyframes dash {
-  to { stroke-dashoffset: -16; }
-}
-
-.animate-dash {
-  animation: dash 1s linear infinite;
-}
-
-/* Marquee Left Animation - GPU accelerated */
-@keyframes marquee-left {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-50%, 0, 0); }
-}
-
-.animate-marquee-left {
-  animation: marquee-left 60s linear infinite;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-.animate-marquee-left:hover {
-  animation-play-state: paused;
-}
-
-/* Marquee Right Animation - GPU accelerated */
-@keyframes marquee-right {
-  0% { transform: translate3d(-50%, 0, 0); }
-  100% { transform: translate3d(0, 0, 0); }
-}
-
-.animate-marquee-right {
-  animation: marquee-right 55s linear infinite;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-.animate-marquee-right:hover {
-  animation-play-state: paused;
-}
-
-/* COI Analysis Animations */
-@keyframes scan-document {
-  0% { transform: translate3d(0, -100%, 0); opacity: 0; }
-  5% { opacity: 1; }
-  95% { opacity: 1; }
-  100% { transform: translate3d(0, 500%, 0); opacity: 0; }
-}
-
-.animate-scan-document {
-  animation: scan-document 4s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-/* Highlight Pulse - using opacity instead of box-shadow for performance */
-@keyframes highlight-pulse {
-  0%, 100% {
-    opacity: 0.3;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.animate-highlight-pulse {
-  animation: highlight-pulse 2s ease-in-out infinite;
-  will-change: opacity;
-}
-
-@keyframes data-reveal {
-  0% {
-    opacity: 0;
-    transform: translate3d(20px, 0, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.animate-data-reveal {
-  animation: data-reveal 0.6s ease-out forwards;
-  will-change: transform, opacity;
-}
-
-@keyframes typing {
-  from { width: 0; }
-  to { width: 100%; }
-}
-
-.animate-typing {
-  overflow: hidden;
-  white-space: nowrap;
-  animation: typing 1s steps(20) forwards;
-}
-
-@keyframes blink-cursor {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-.animate-blink {
-  animation: blink-cursor 1s infinite;
-  will-change: opacity;
-}
-
-@keyframes progress-fill {
-  0% { width: 0%; }
-  100% { width: 100%; }
-}
-
-.animate-progress {
-  animation: progress-fill 3s ease-out forwards;
-}
-
-/* Line Clamp Utility */
-.line-clamp-4 {
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Staggered Float Animations for Testimonial Cards */
-@keyframes float-gentle {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  33% { transform: translate3d(0, -12px, 0) rotate(0.5deg); }
-  66% { transform: translate3d(0, -8px, 0) rotate(-0.5deg); }
-}
-
-.animate-float-gentle {
-  animation: float-gentle 8s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Vertical Marquee Animations for Testimonials - GPU accelerated */
-@keyframes marquee-up {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(0, -33.333%, 0); }
-}
-
-@keyframes marquee-down {
-  0% { transform: translate3d(0, -33.333%, 0); }
-  100% { transform: translate3d(0, 0, 0); }
-}
-
-.animate-marquee-up {
-  animation: marquee-up 35s linear infinite;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-.animate-marquee-down {
-  animation: marquee-down 40s linear infinite;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-/* Pause vertical marquee on parent hover */
-.testimonial-column:hover .animate-marquee-up,
-.testimonial-column:hover .animate-marquee-down {
-  animation-play-state: paused;
-}
-
-/* ============================================
-   REDUCED MOTION - Accessibility & Performance
-   Disables all animations for users who prefer reduced motion
-   ============================================ */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .animate-grain,
-  .animate-mouse-scroll,
-  .animate-bounce-subtle,
-  .animate-scroll-line,
-  .animate-scan,
-  .animate-float,
-  .animate-float-delayed,
-  .animate-dash,
-  .animate-marquee-left,
-  .animate-marquee-right,
-  .animate-scan-document,
-  .animate-highlight-pulse,
-  .animate-float-gentle,
-  .animate-marquee-up,
-  .animate-marquee-down,
-  .animate-blink {
-    animation: none !important;
-  }
-}
-
-/* ============================================
-   PERFORMANCE UTILITIES
-   ============================================ */
-
-/* GPU acceleration helper */
-.gpu-accelerated {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  perspective: 1000px;
-}
-
-/* Contain layout for better performance */
-.contain-layout {
-  contain: layout;
-}
-
-.contain-paint {
-  contain: paint;
-}
-
-.contain-strict {
-  contain: strict;
-}
-
-/* Scrollbar hide utility */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-/* Slide-in animation for mobile sidebar */
-@keyframes slide-in-from-left {
-  0% {
-    transform: translate3d(-100%, 0, 0);
-    opacity: 0;
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
-  }
-}
-
-.animate-slide-in-left {
-  animation: slide-in-from-left 0.2s ease-out forwards;
-  will-change: transform, opacity;
-}
-
-/* ============================================
-   GLASS TESTIMONIAL SWIPER
-   ============================================ */
-
-.testimonials-stack {
+@utility container-prose {
+  margin-inline: auto;
   width: 100%;
-  max-width: 37rem;
-  height: 25rem;
-  perspective: 1200px;
+  max-width: var(--container-3xl);
+  padding-inline: --spacing(6);
 }
-
-.testimonial-card {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: calc(100% - 2.75rem);
-  border-radius: 0.75rem;
-  cursor: grab;
-  transition:
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.4s ease,
-    box-shadow 0.3s ease;
-  transform-origin: center bottom;
-  will-change: transform, opacity;
-  overflow: hidden;
-  touch-action: pan-y;
+@utility section-y {
+  @apply py-20 md:py-28;
 }
-
-.testimonial-card:hover {
-  box-shadow:
-    0 12px 40px oklch(0 0 0 / 30%),
-    0 4px 12px oklch(0 0 0 / 20%);
+@utility heading-1 {
+  @apply text-4xl md:text-6xl font-normal;
 }
-
-.testimonial-card.is-dragging {
-  cursor: grabbing;
-  transition: none;
+@utility heading-2 {
+  @apply text-3xl md:text-4xl font-normal;
 }
-
-.glass-effect {
-  background: color-mix(in oklch, var(--background) 72%, var(--card) 28%);
-  border: 1px solid color-mix(in oklch, var(--foreground) 8%, transparent);
-  box-shadow:
-    0 8px 32px oklch(0 0 0 / 40%),
-    0 2px 8px oklch(0 0 0 / 25%);
+@utility heading-3 {
+  @apply text-xl md:text-2xl font-normal;
 }
-
-.glass-effect::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in oklch, var(--foreground) 8%, transparent),
-    transparent
-  );
+@utility heading-4 {
+  @apply text-base font-semibold font-sans;
 }
-
-.pagination-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background: color-mix(in oklch, var(--foreground) 25%, transparent);
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
+@utility eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground;
 }
-
-.pagination-dot:hover {
-  background: color-mix(in oklch, var(--foreground) 45%, transparent);
-}
-
-.pagination-dot.active {
-  width: 1.25rem;
-  background: color-mix(in oklch, var(--foreground) 70%, transparent);
+@utility eyebrow-accent {
+  @apply text-xs font-semibold uppercase tracking-[0.14em] text-primary;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
-  body {
-    @apply bg-background text-foreground;
+  /* Tailwind's reset removes these browser defaults. */
+  dialog {
+    margin: auto;
   }
-  html {
-    @apply font-sans;
+  #audit ol {
+    list-style: decimal;
   }
 }

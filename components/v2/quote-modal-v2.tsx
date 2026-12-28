@@ -2,7 +2,6 @@
 
 import { useEffect, useState, Fragment, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useTheme } from "next-themes";
 import {
   XIcon,
   ArrowRightIcon,
@@ -22,31 +21,21 @@ import { getStripe } from "@/lib/stripe-client";
 // of the theme tokens in app/globals.css (light / dark).
 const STRIPE_PALETTES = {
   light: {
-    background: "#faf9f6",
+    background: "#f9f8f3",
     surface: "#fefefc",
-    foreground: "#131410",
-    mutedForeground: "#52534d",
-    primary: "#4c7100",
+    foreground: "#232923",
+    mutedForeground: "#485047",
+    primary: "#344f3e",
     primaryForeground: "#f9f8f5",
     border: "#dadbd6",
     destructive: "#db1d1d",
   },
-  dark: {
-    background: "#0e100c",
-    surface: "#161914",
-    foreground: "#f4f3f0",
-    mutedForeground: "#a5a5a1",
-    primary: "#c9ff64",
-    primaryForeground: "#030403",
-    border: "#252723",
-    destructive: "#f9262a",
-  },
 } as const;
 
-function buildStripeAppearance(theme: "light" | "dark") {
-  const c = STRIPE_PALETTES[theme];
+function buildStripeAppearance() {
+  const c = STRIPE_PALETTES.light;
   return {
-    theme: (theme === "dark" ? "night" : "flat") as "night" | "flat",
+    theme: "flat" as const,
     variables: {
       colorPrimary: c.primary,
       colorBackground: c.background,
@@ -283,11 +272,7 @@ function PaymentForm({ price, subsCount, projectsCount, onBack }: PaymentFormPro
 }
 
 export default function QuoteModalV2({ onClose }: QuoteModalV2Props) {
-  const { resolvedTheme } = useTheme();
-  const stripeAppearance = useMemo(
-    () => buildStripeAppearance(resolvedTheme === "light" ? "light" : "dark"),
-    [resolvedTheme]
-  );
+  const stripeAppearance = useMemo(() => buildStripeAppearance(), []);
   const [step, setStep] = useState(1);
   // Stripe.js is only requested when the payment step renders; null means no key configured.
   const stripePromise = useMemo(() => (step === 5 ? getStripe() : null), [step]);
@@ -795,7 +780,7 @@ export default function QuoteModalV2({ onClose }: QuoteModalV2Props) {
                     Back
                   </button>
                   <Link
-                    href="/contact"
+                    href="/book"
                     onClick={onClose}
                     className="px-6 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
                   >

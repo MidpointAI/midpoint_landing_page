@@ -24,25 +24,29 @@ npx tsc --noEmit
 
 ## Structure
 
-- `app/` — routes. Home, `/contact`, `/resources`, `/resources/proper-risk-transfer`, `/pricing/how-it-works`, `/one-pager`, plus API routes for the contact form and Stripe.
-- `components/v2/` — the current design: site chrome (navbar, footer), home sections, brand logo.
-- `components/resources/` — the resources hub (glossary, guide, downloads, FAQ).
-- `components/ui/` — form primitives used by the contact page.
-- `app/globals.css` — design tokens. All colours derive from the theme variables; the accent green is anchored to `--accent-hue`. Page layout uses the `container-site`, `container-prose`, and `section-y` utilities defined there.
+- `app/` — routes. Home, `/how-it-works`, `/pricing`, `/team`, `/resources`, `/book`, `/one-pager`, the legal pages, and partner landing pages such as `/olive-and-vine`. Old addresses redirect in `next.config.ts`.
+- `components/site/` — the Forest & Cream design: header, footer, home sections, the resource guide (`resources/`) and the consultation form (`consultation/`). The form's questions are in `consultation/questions.ts`.
+- `app/styles/` — the design's CSS. Colors, type and spacing tokens are at the top of `forest.css`.
+- `app/globals.css` — Tailwind setup and the shadcn tokens used by the legal, risk transfer and checkout pages.
+- `public/media/` — photos, screenshots and the endorsement video.
 
-Light and dark themes are handled by `next-themes`; the switcher lives in the footer. Dark is the default.
+The site is light only.
+
+### Partner links
+
+`/olive-and-vine` shows the homepage with a welcome line. Any other link can carry `?ref=name` (or `utm_source`), for example `/?ref=podcast-name`. The name is kept in the visitor's tab and sent with their consultation request. See `lib/campaign.ts`.
 
 ### Self-checkout (hidden)
 
-The quote wizard and Stripe checkout (`components/v2/quote-modal-v2.tsx`, `lib/stripe-client.ts`, and the `app/api/*checkout*` routes) are intentionally not mounted. To re-enable, restore the modal mount in `components/v2/site-chrome.tsx` and add a button that opens it.
+The quote wizard and Stripe checkout (`components/v2/quote-modal-v2.tsx`, `lib/stripe-client.ts`, and the `app/api/*checkout*` routes) are intentionally not mounted. To re-enable, mount the modal in `components/site/site-chrome.tsx` and add a button that opens it.
 
 ## Environment variables
 
 | Variable | Used by |
 | --- | --- |
-| `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`, `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` | Contact form (client, build-time) |
-| `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`, `GOOGLE_SHEET_ID` | Contact API route (writes submissions to a sheet) |
-| `SLACK_WEBHOOK_URL` | Contact API route (notification) |
+| `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`, `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` | Consultation form email (client, build-time) |
+| `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`, `GOOGLE_SHEET_ID` | `/api/book` (writes submissions to a sheet) |
+| `SLACK_WEBHOOK_URL` | `/api/book` (notification) |
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Stripe checkout (currently hidden) |
 
 `NEXT_PUBLIC_*` values are baked in at build time; see the `ARG`s in the `Dockerfile`.

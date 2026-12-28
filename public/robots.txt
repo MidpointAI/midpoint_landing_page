@@ -1,5 +1,5 @@
 
-# Midpoint — Insurance Compliance for GCs, Managed End to End
+# Midpoint
 # https://midpointverified.com
 
 User-agent: *

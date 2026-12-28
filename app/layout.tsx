@@ -1,28 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, DM_Sans } from "next/font/google";
-import { Providers } from "@/components/providers";
-import SiteChrome from "@/components/v2/site-chrome";
+import { DM_Sans, Gelasio } from "next/font/google";
+import { SiteChrome } from "@/components/site/site-chrome";
 import "./globals.css";
-import { cn } from "@/lib/utils";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], display: "swap" });
+
+const gelasio = Gelasio({
+  variable: "--font-gelasio",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const dmMono = DM_Mono({
-  variable: "--font-dm-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
+const title = "Subcontractor Insurance Compliance for General Contractors | Midpoint";
+const description =
+  "Midpoint works directly with your subs and their agents. We check signed contracts, certificates and endorsements together and prepare your audit files.";
 
 export const metadata: Metadata = {
-  title: "Midpoint — Insurance Compliance for GCs, Managed End to End",
-  description:
-    "A dedicated team plus software managing insurance compliance for general contractors — from signed agreement through requirements, collection, verification, and ongoing monitoring.",
+  title,
+  description,
   keywords: [
     "insurance compliance",
     "COI verification",
@@ -44,15 +40,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://midpointverified.com",
     siteName: "Midpoint",
-    title: "Midpoint — Insurance Compliance for GCs, Managed End to End",
-    description:
-      "A dedicated team plus software managing insurance compliance for general contractors — signed agreement to requirements, collection, verification, and monitoring.",
+    title,
+    description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Midpoint — Insurance Compliance for GCs, Managed End to End",
-    description:
-      "A dedicated team plus software managing insurance compliance from signed agreement through ongoing monitoring.",
+    title,
+    description,
   },
   robots: {
     index: true,
@@ -67,26 +61,13 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f8f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#090c09" },
-  ],
-};
+export const viewport: Viewport = { themeColor: "#f9f8f3" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="font-sans">
-      <body
-        className={cn(dmSans.variable, dmMono.variable, "bg-background font-sans text-foreground antialiased")}
-      >
-        <Providers>
-          <SiteChrome>{children}</SiteChrome>
-        </Providers>
+    <html lang="en" data-site className={`${dmSans.variable} ${gelasio.variable}`}>
+      <body>
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );
