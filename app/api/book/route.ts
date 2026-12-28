@@ -87,7 +87,7 @@ export async function POST(request: NextRequest) {
   }
 
   const consultation = parseConsultation(await request.json().catch(() => null));
-  if (!consultation || consultation.fax) {
+  if (!consultation || consultation.trap) {
     return NextResponse.json({ error: "Please check your name, company and email." }, { status: 400 });
   }
 

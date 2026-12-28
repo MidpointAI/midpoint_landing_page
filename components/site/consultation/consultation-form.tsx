@@ -42,7 +42,7 @@ const EMPTY = {
   company: "",
   email: "",
   question: "",
-  fax: "",
+  trap: "",
 };
 type Answers = typeof EMPTY;
 
@@ -59,7 +59,7 @@ function answerFor(step: StepId, a: Answers): string {
     case "topics":
       return TOPICS.filter(({ value }) => a.topics.includes(value))
         .map(({ label }) => label)
-        .join(" ");
+        .join("\n");
     case "systems":
       return a.systems
         .map((s) => (s === "Other" && a.otherSystem.trim() ? `Other (${a.otherSystem.trim()})` : s))
@@ -133,7 +133,7 @@ export function ConsultationForm({ review }: { review: boolean }) {
       company: answers.company.trim(),
       email: answers.email.trim(),
       question: answers.question.trim(),
-      fax: answers.fax,
+      trap: answers.trap,
       review,
       source: currentCampaign(),
       answers: path
@@ -373,11 +373,11 @@ export function ConsultationForm({ review }: { review: boolean }) {
               <label className="mp-trap" aria-hidden="true">
                 Leave blank
                 <input
-                  name="fax"
+                  name="leave_blank"
                   tabIndex={-1}
                   autoComplete="off"
-                  value={answers.fax}
-                  onChange={(event) => set({ fax: event.target.value })}
+                  value={answers.trap}
+                  onChange={(event) => set({ trap: event.target.value })}
                 />
               </label>
               <p className="mp-note">

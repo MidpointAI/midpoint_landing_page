@@ -11,7 +11,7 @@ export interface ConsultationRequest {
   /** Partner that sent the visitor, such as "olive-and-vine". */
   source?: string;
   /** Honeypot. People never see this field. */
-  fax?: string;
+  trap?: string;
 }
 
 const text = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
@@ -31,7 +31,7 @@ export function parseConsultation(body: unknown): ConsultationRequest | null {
       .filter(({ label, value }) => label && value),
     review: raw.review === true,
     source: text(raw.source, 60),
-    fax: text(raw.fax, 60),
+    trap: text(raw.trap, 60),
   };
   const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(request.email);
   return request.name && request.company && validEmail ? request : null;
