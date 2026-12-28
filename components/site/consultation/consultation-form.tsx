@@ -59,7 +59,7 @@ function answerFor(step: StepId, a: Answers): string {
     case "topics":
       return TOPICS.filter(({ value }) => a.topics.includes(value))
         .map(({ label }) => label)
-        .join(" ");
+        .join("; ");
     case "systems":
       return a.systems
         .map((s) => (s === "Other" && a.otherSystem.trim() ? `Other (${a.otherSystem.trim()})` : s))

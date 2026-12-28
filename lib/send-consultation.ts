@@ -39,6 +39,7 @@ async function email(request: ConsultationRequest) {
  * Throws when none of them took it, so a lead is never lost quietly.
  */
 export async function sendConsultation(request: ConsultationRequest) {
+  if (request.fax?.trim()) return;
   const results = await Promise.allSettled([record(request), email(request)]);
   if (!results.some((result) => result.status === "fulfilled" && result.value)) throw new Error(FAILED);
 }
