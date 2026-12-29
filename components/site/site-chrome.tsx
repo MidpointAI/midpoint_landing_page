@@ -28,7 +28,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
               <h2>Let’s look at one of your upcoming projects.</h2>
               <p>Bring the agreement and what you have on file. We’ll walk through it with you.</p>
             </div>
-            <BookButton className="btn black" />
+            <BookButton />
           </div>
         </aside>
       )}

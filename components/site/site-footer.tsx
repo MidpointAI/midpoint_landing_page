@@ -11,25 +11,25 @@ export function SiteFooter() {
       <div className="wrap">
         <div className="foot-grid">
           <div>
-            <Brand />
+            <Brand tagline="Build with Confidence." />
           </div>
           <div>
-            <span className="cap">Midpoint</span>
+            <strong>Midpoint</strong>
             <SiteLink href="/how-it-works">How It Works</SiteLink>
             <SiteLink href="/#customer-stories">Customer stories</SiteLink>
             <SiteLink href="/pricing">Pricing</SiteLink>
             <SiteLink href="/team">Our Team</SiteLink>
           </div>
           <div>
-            <span className="cap">For builders</span>
+            <strong>For builders</strong>
             <SiteLink href="/resources">Resources</SiteLink>
-            <SiteLink href="/resources#comparator">Agreement Comparator</SiteLink>
-            <SiteLink href="/one-pager">One-Pager</SiteLink>
+            <SiteLink href="/resources#comparator">Benchmark Your Subcontract</SiteLink>
+            <SiteLink href="/one-pager">Midpoint One-Pager</SiteLink>
             <SiteLink href="/resources#terms">Insurance Terms</SiteLink>
             <a href={APP_LOGIN_URL}>Client Login</a>
           </div>
           <div>
-            <span className="cap">Connect</span>
+            <strong>Connect</strong>
             <SiteLink href="/book">Book a Consultation</SiteLink>
             <SiteLink href="/book#request-review">Complimentary Insurance Requirements Review</SiteLink>
             <a href={PHONE.href}>{PHONE.label}</a>

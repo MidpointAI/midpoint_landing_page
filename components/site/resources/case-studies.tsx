@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ArrowDown, ArrowRight } from "@/components/site/icons";
 import { SiteLink } from "@/components/site/site-link";
 import { CaseList } from "./case-list";
 
@@ -9,24 +8,24 @@ export function CourtCases() {
       <section id="court-cases" className="res-guide wrap guide-chapter" aria-labelledby="feature-case">
         <div className="res-lead on-dark">
           <div>
-            <div className="kicker">Roofing &nbsp; / &nbsp; Arkansas &nbsp; / &nbsp; 2025</div>
             <h2 id="feature-case">
               Twelve buildings.
               <br />
               One roofer.
               <br />
-              <em>No written agreement.</em>
+              No written agreement.
             </h2>
+            <p className="note">Roofing, Arkansas, 2025</p>
             <p>
               An apartment owner said the new roofs leaked and sued the general contractor. The builder’s own
               insurer didn’t have to defend the lawsuit.
             </p>
             <div className="res-case-links">
               <SiteLink className="textlink" href="/resources#parkside">
-                Read the case study <ArrowDown />
+                Read the case study
               </SiteLink>{" "}
               <SiteLink className="textlink" href="/resources#case-library">
-                Browse 16 more cases <ArrowDown />
+                Browse 16 more cases
               </SiteLink>
             </div>
           </div>
@@ -60,14 +59,14 @@ export function CourtCases() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Parkside Apartments · Federal court order, pp. 4–5 <span aria-hidden="true">↗</span>
+                  Parkside Apartments · Federal court order, pp. 4–5
                 </a>
                 <a
                   href="https://www.millernash.com/industry-news/contractors-special-conditions-endorsement-sets-traps-for-policyholders-and-defense-counsel"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Miller Nash · Contract conditions <span aria-hidden="true">↗</span>
+                  Miller Nash · Contract conditions
                 </a>
               </div>
             </div>
@@ -83,13 +82,12 @@ export function CourtCases() {
                 the trade or agent. Your team makes the decision to start.
               </p>
               <SiteLink href="/resources#job-checklist" className="textlink">
-                Check your job file <ArrowRight />
+                Check your job file
               </SiteLink>
             </div>
           </div>
         </details>
         <div className="res-index" id="case-library">
-          <div className="kicker">16 more cases</div>
           <h2>What happened on other jobs?</h2>
           <CaseList />{" "}
           <p className="res-note">

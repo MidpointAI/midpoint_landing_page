@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { BookButton } from "@/components/site/book-button";
 import { SiteLink } from "@/components/site/site-link";
 import { ZoomFigure } from "@/components/site/media-viewer";
 import { DocTabs } from "@/components/site/doc-tabs";
+import { SubcontractSheet } from "@/components/site/document-sheet";
 
 export const metadata: Metadata = {
   title: "How It Works | Midpoint",
@@ -21,25 +21,18 @@ export const metadata: Metadata = {
 export default function HowItWorksPage() {
   return (
     <main>
-      <section className="subhero on-dark">
-        <Image
-          src="/media/steel.webp"
-          alt=""
-          width={2200}
-          height={1466}
-          sizes="(max-width: 700px) 90vw, 45vw"
-          preload
-        />
-        <div className="wrap pad">
-          <div className="kicker">How it works</div>
+      <section className="wrap pad opening">
+        <div>
           <h1>Copy us on the signed subcontract.</h1>
           <p>As long as you can send us a signed contract, Midpoint will handle the rest.</p>
           <BookButton />
         </div>
+        <div className="desk">
+          <SubcontractSheet />
+        </div>
       </section>
-      <section className="wrap pad duo steps">
+      <section className="wrap pad steps">
         <div>
-          <div className="kicker">What we handle</div>
           <h2>Who reaches out to your subcontractors and trade partners?</h2>
           <p className="lead">
             Your compliance account manager does. You’ll know who to call if you have a question about a job.
@@ -88,11 +81,10 @@ export default function HowItWorksPage() {
       </section>
       <section className="soft" id="onboarding">
         <div className="wrap pad">
-          <div className="kicker">Onboarding</div>
           <h2>What to expect in your first six weeks.</h2>
-          <div className="thirds">
+          <div className="timeline">
             <div>
-              <span className="cap">Weeks 1–2</span>
+              <Weeks from={1} to={2} />
               <h3>Gather initial information.</h3>
               <p>
                 We collect contact details and signed agreements for the subcontractors you work with most
@@ -100,7 +92,7 @@ export default function HowItWorksPage() {
               </p>
             </div>
             <div>
-              <span className="cap">Weeks 3–5</span>
+              <Weeks from={3} to={5} />
               <h3>Collect and reconcile documents.</h3>
               <p>
                 We reach out to subs and their agents, collect insurance documents and compare them with each
@@ -109,7 +101,7 @@ export default function HowItWorksPage() {
               </p>
             </div>
             <div>
-              <span className="cap">Week 6</span>
+              <Weeks from={6} to={6} />
               <h3>Walk through Midpoint.</h3>
               <p>
                 We show you around your dashboard, review where each subcontractor stands and highlight
@@ -119,9 +111,8 @@ export default function HowItWorksPage() {
           </div>
         </div>
       </section>
-      <section className="wrap pad duo screenshots" id="files">
+      <section className="wrap pad duo files" id="files">
         <div className="copy-column">
-          <div className="kicker">Inside Midpoint</div>
           <h2>What’s still outstanding?</h2>
           <p>
             The certificate and endorsement columns tell you different things. The certificate may list the
@@ -148,8 +139,8 @@ export default function HowItWorksPage() {
               label="Enlarge the certificate and endorsement example"
               caption={
                 <>
-                  Fig. 01 &nbsp; Row two shows 100% for limits against a generic checklist. Only one of three
-                  endorsements is on file, and the signed agreement is still missing.
+                  Row two shows 100% for limits against a generic checklist. Only one of three endorsements is
+                  on file, and the signed agreement is still missing.
                 </>
               }
             />,
@@ -162,8 +153,8 @@ export default function HowItWorksPage() {
               label="Enlarge the all-projects summary"
               caption={
                 <>
-                  Fig. 02 &nbsp; The dashboard shows 15% average compliance across 41 subcontractors. The
-                  status breakdown shows how many meet every requirement. Here, that’s zero.
+                  The dashboard shows 15% average compliance across 41 subcontractors. The status breakdown
+                  shows how many meet every requirement. Here, that’s zero.
                 </>
               }
             />,
@@ -176,8 +167,8 @@ export default function HowItWorksPage() {
               label="Enlarge the follow-up history"
               caption={
                 <>
-                  Fig. 03 &nbsp; The history distinguishes delivered messages from requests that never went
-                  out because outreach was off or an email address was missing.
+                  The history distinguishes delivered messages from requests that never went out because
+                  outreach was off or an email address was missing.
                 </>
               }
             />,
@@ -185,5 +176,19 @@ export default function HowItWorksPage() {
         />
       </section>
     </main>
+  );
+}
+
+/** Marks which of the six onboarding weeks a stage covers. */
+function Weeks({ from, to }: { from: number; to: number }) {
+  return (
+    <div className="weeks">
+      <div aria-hidden="true">
+        {[1, 2, 3, 4, 5, 6].map((week) => (
+          <i key={week} className={week >= from && week <= to ? "on" : undefined} />
+        ))}
+      </div>
+      {from === to ? `Week ${from}` : `Weeks ${from}–${to}`}
+    </div>
   );
 }

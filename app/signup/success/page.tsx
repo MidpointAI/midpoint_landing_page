@@ -157,7 +157,7 @@ function SuccessContent() {
                 <Check className="w-7 h-7 text-primary" strokeWidth={3} />
               </div>
               <div className="flex-1">
-                <p className="eyebrow mb-1">
+                <p className="label mb-1">
                   Payment Confirmed
                 </p>
                 <h1 className="heading-2 text-foreground">
@@ -169,7 +169,7 @@ function SuccessContent() {
 
           {/* Order Details - Compact Two-Column Layout */}
           <section className="py-8 border-b border-border">
-            <h2 className="eyebrow mb-5">
+            <h2 className="label mb-5">
               Order Details
             </h2>
 
@@ -241,7 +241,7 @@ function SuccessContent() {
 
           {/* Next Steps */}
           <section className="py-8">
-            <h2 className="eyebrow mb-3">
+            <h2 className="label mb-3">
               Next Steps
             </h2>
             <p className="text-foreground text-sm leading-relaxed mb-5">

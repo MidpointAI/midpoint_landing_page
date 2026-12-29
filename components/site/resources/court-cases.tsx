@@ -58,14 +58,14 @@ export const courtCases: CourtCase[] = [
             rel="noopener noreferrer"
             href="https://www.nycourts.gov/reporter/3dseries/2010/2010_01906.htm"
           >
-            Burlington v. Utica First · N.Y. App. Div. 2010 <span aria-hidden="true">↗</span>
+            Burlington v. Utica First · N.Y. App. Div. 2010
           </a>
           <a
             target="_blank"
             rel="noopener noreferrer"
             href="https://www.hurwitzfine.com/news/coverage-pointers-volume-xi-no-19"
           >
-            Hurwitz Fine · Case commentary <span aria-hidden="true">↗</span>
+            Hurwitz Fine · Case commentary
           </a>
         </div>
         <details className="mg-more">
@@ -89,21 +89,21 @@ export const courtCases: CourtCase[] = [
                 rel="noopener noreferrer"
                 href="https://www.nycourts.gov/reporter/3dseries/2016/2016_08313.htm"
               >
-                Zurich v. Endurance · 2016 <span aria-hidden="true">↗</span>
+                Zurich v. Endurance · 2016
               </a>
               <a
                 target="_blank"
                 rel="noopener noreferrer"
                 href="https://www.azcourts.gov/Portals/0/OpinionFiles/Div1/2014/1%20CA-CV%2012-0681.pdf#page=3"
               >
-                KB Home Tucson · ¶¶ 16–20 <span aria-hidden="true">↗</span>
+                KB Home Tucson · ¶¶ 16–20
               </a>
               <a
                 target="_blank"
                 rel="noopener noreferrer"
                 href="https://www.azapp.com/blog/kb-home-tucson-inc-v-charter-oak-fire-ins-co-11-25-2014/"
               >
-                Osborn Maledon · Analysis <span aria-hidden="true">↗</span>
+                Osborn Maledon · Analysis
               </a>
             </div>
             <p>
@@ -117,7 +117,7 @@ export const courtCases: CourtCase[] = [
                 rel="noopener noreferrer"
                 href="https://www.govinfo.gov/content/pkg/USCOURTS-ord-3_21-cv-00502/pdf/USCOURTS-ord-3_21-cv-00502-1.pdf#page=2"
               >
-                Read the two deadlines · Waterside, p. 2 <span aria-hidden="true">↗</span>
+                Read the two deadlines · Waterside, p. 2
               </a>
             </div>
           </div>
@@ -160,14 +160,14 @@ export const courtCases: CourtCase[] = [
             rel="noopener noreferrer"
             href="https://cases.justia.com/new-hampshire/supreme-court/2022-2021-0280.pdf?ts=1651064688#page=2"
           >
-            Cincinnati v. Best Way Homes · pp. 2–3, 6–9 <span aria-hidden="true">↗</span>
+            Cincinnati v. Best Way Homes · pp. 2–3, 6–9
           </a>
           <a
             target="_blank"
             rel="noopener noreferrer"
             href="https://www.bernsteinshur.com/insights-events/case-study-dotting-the-is-and-crossing-ts-on-contracts-saves-big-costs-down-the-road/"
           >
-            Bernstein Shur · Case study <span aria-hidden="true">↗</span>
+            Bernstein Shur · Case study
           </a>
         </div>
       </>
@@ -207,7 +207,7 @@ export const courtCases: CourtCase[] = [
             rel="noopener noreferrer"
             href="https://www.govinfo.gov/content/pkg/USCOURTS-azd-3_06-cv-02473/pdf/USCOURTS-azd-3_06-cv-02473-0.pdf#page=4"
           >
-            Mt. Hawley v. Total Building Systems · pp. 4–5, 17–18 <span aria-hidden="true">↗</span>
+            Mt. Hawley v. Total Building Systems · pp. 4–5, 17–18
           </a>
         </div>
       </>
@@ -248,14 +248,14 @@ export const courtCases: CourtCase[] = [
             rel="noopener noreferrer"
             href="https://law.justia.com/cases/california/court-of-appeal/2009/b207878/"
           >
-            North American Capacity v. Claremont · 177 Cal.App.4th 272 <span aria-hidden="true">↗</span>
+            North American Capacity v. Claremont · 177 Cal.App.4th 272
           </a>
           <a
             target="_blank"
             rel="noopener noreferrer"
             href="https://www.hogefenton.com/news-events/contractors-warranty-endorsement-requires-action/"
           >
-            Hoge Fenton · Analysis <span aria-hidden="true">↗</span>
+            Hoge Fenton · Analysis
           </a>
         </div>
       </>
@@ -296,7 +296,7 @@ export const courtCases: CourtCase[] = [
             rel="noopener noreferrer"
             href="https://www.govinfo.gov/content/pkg/USCOURTS-nyed-1_21-cv-04125/pdf/USCOURTS-nyed-1_21-cv-04125-0.pdf#page=3"
           >
-            Certain Underwriters v. Travelers · pp. 3–4, 7–8, 15–16 <span aria-hidden="true">↗</span>
+            Certain Underwriters v. Travelers · pp. 3–4, 7–8, 15–16
           </a>
         </div>
       </>
@@ -336,10 +336,10 @@ export const courtCases: CourtCase[] = [
             rel="noopener noreferrer"
             href="https://www.govinfo.gov/content/pkg/USCOURTS-laed-2_05-cv-00370/pdf/USCOURTS-laed-2_05-cv-00370-0.pdf#page=23"
           >
-            Jenkins v. Slidella · Order 250, pp. 23–28 <span aria-hidden="true">↗</span>
+            Jenkins v. Slidella · Order 250, pp. 23–28
           </a>
           <a target="_blank" rel="noopener noreferrer" href="https://www.azleg.gov/ars/20/00443-03.htm">
-            Separate Arizona rule for certificates · § 20-443.03 <span aria-hidden="true">↗</span>
+            Separate Arizona rule for certificates · § 20-443.03
           </a>
         </div>
       </>
@@ -380,14 +380,14 @@ export const courtCases: CourtCase[] = [
             rel="noopener noreferrer"
             href="https://www.nycourts.gov/reporter/3dseries/2024/2024_06112.htm"
           >
-            99 Wall Development v. Consigli · 233 A.D.3d 424 <span aria-hidden="true">↗</span>
+            99 Wall Development v. Consigli · 233 A.D.3d 424
           </a>
           <a
             target="_blank"
             rel="noopener noreferrer"
             href="https://www.hurwitzfine.com/news/coverage-pointers-volume-xxvi-no-13"
           >
-            Hurwitz Fine · Case analysis <span aria-hidden="true">↗</span>
+            Hurwitz Fine · Case analysis
           </a>
         </div>
       </>
@@ -428,14 +428,14 @@ export const courtCases: CourtCase[] = [
             rel="noopener noreferrer"
             href="https://www.casemine.com/judgement/us/615ee70e4653d02c24c74663"
           >
-            Chubb National v. BST Plumbing · §§ III–V via CaseMine <span aria-hidden="true">↗</span>
+            Chubb National v. BST Plumbing · §§ III–V via CaseMine
           </a>
           <a
             target="_blank"
             rel="noopener noreferrer"
             href="https://www.epa.gov/system/files/documents/2023-08/ws-homes-TRM-1-FreeofLeaksTechSheet.pdf"
           >
-            EPA · Fixture checks <span aria-hidden="true">↗</span>
+            EPA · Fixture checks
           </a>
         </div>
       </>
@@ -476,7 +476,7 @@ export const courtCases: CourtCase[] = [
             rel="noopener noreferrer"
             href="https://www.azcourts.gov/Portals/0/OpinionFiles/Div1/2019/CV%2018-0249.pdf#page=2"
           >
-            Okland Construction v. Zurn · Memo., ¶¶ 2–6, 18–21 <span aria-hidden="true">↗</span>
+            Okland Construction v. Zurn · Memo., ¶¶ 2–6, 18–21
           </a>
         </div>
       </>
@@ -516,10 +516,10 @@ export const courtCases: CourtCase[] = [
             rel="noopener noreferrer"
             href="https://www.nycourts.gov/ctappS/Decisions/2018/Mar18/22opn18-Decision.pdf#page=2"
           >
-            Gilbane v. St. Paul · pp. 2–5 <span aria-hidden="true">↗</span>
+            Gilbane v. St. Paul · pp. 2–5
           </a>
           <a target="_blank" rel="noopener noreferrer" href="https://cmg.law/print.php?ID=631#page=1">
-            Attorney analysis · Direct contract <span aria-hidden="true">↗</span>
+            Attorney analysis · Direct contract
           </a>
         </div>
       </>
@@ -560,14 +560,14 @@ export const courtCases: CourtCase[] = [
             rel="noopener noreferrer"
             href="https://www.nycourts.gov/REPORTER/3dseries/2025/2025_02548.htm"
           >
-            Catlin v. Colony · 2025 NY Slip Op 02548 <span aria-hidden="true">↗</span>
+            Catlin v. Colony · 2025 NY Slip Op 02548
           </a>
           <a
             target="_blank"
             rel="noopener noreferrer"
             href="https://www.nycourts.gov/reporter/3dseries/2023/2023_06440.htm"
           >
-            Gamez · Underlying action <span aria-hidden="true">↗</span>
+            Gamez · Underlying action
           </a>
         </div>
       </>
@@ -607,14 +607,14 @@ export const courtCases: CourtCase[] = [
             rel="noopener noreferrer"
             href="https://www.azcourts.gov/Portals/0/OpinionFiles/Div1/2016/1CA-CV15-0375.pdf#page=2"
           >
-            Double AA Builders v. Preferred · ¶¶ 1–4, 12–15 <span aria-hidden="true">↗</span>
+            Double AA Builders v. Preferred · ¶¶ 1–4, 12–15
           </a>
           <a
             target="_blank"
             rel="noopener noreferrer"
             href="https://www.azapp.com/blog/double-aa-builders-ltd-v-preferred-contractors-ins-co-llc-12-30-2016/"
           >
-            Osborn Maledon · Analysis <span aria-hidden="true">↗</span>
+            Osborn Maledon · Analysis
           </a>
         </div>
       </>
@@ -655,7 +655,7 @@ export const courtCases: CourtCase[] = [
             rel="noopener noreferrer"
             href="https://www.govinfo.gov/content/pkg/USCOURTS-paed-2_22-cv-03205/pdf/USCOURTS-paed-2_22-cv-03205-0.pdf#page=20"
           >
-            Scottsdale v. New Century Builders · pp. 1–2, 18–20 <span aria-hidden="true">↗</span>
+            Scottsdale v. New Century Builders · pp. 1–2, 18–20
           </a>
         </div>
       </>
@@ -696,7 +696,7 @@ export const courtCases: CourtCase[] = [
             target="_blank"
             rel="noopener noreferrer"
           >
-            The Lofts at Fillmore v. Reliance · Arizona Supreme Court <span aria-hidden="true">↗</span>
+            The Lofts at Fillmore v. Reliance · Arizona Supreme Court
           </a>
         </div>
       </>
@@ -736,7 +736,7 @@ export const courtCases: CourtCase[] = [
             target="_blank"
             rel="noopener noreferrer"
           >
-            Stratton · Vermont Supreme Court, 2015 VT 69 <span aria-hidden="true">↗</span>
+            Stratton · Vermont Supreme Court, 2015 VT 69
           </a>
         </div>
       </>
@@ -777,14 +777,14 @@ export const courtCases: CourtCase[] = [
             target="_blank"
             rel="noopener noreferrer"
           >
-            Lake Hills v. Rushforth · Washington Supreme Court, pp. 6–7 <span aria-hidden="true">↗</span>
+            Lake Hills v. Rushforth · Washington Supreme Court, pp. 6–7
           </a>
           <a
             href="https://www.bradley.com/-/media/files/insights/publications/2021/03/sup-materialsthe-claim-process--concurrent-delays-understanding-the-impact-on-delay-claims-mar-2021.pdf#page=2"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Bradley · When delays overlap <span aria-hidden="true">↗</span>
+            Bradley · When delays overlap
           </a>
         </div>
       </>

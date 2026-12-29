@@ -34,7 +34,7 @@ export function FloodReader() {
       }}
     >
       <div className="field-bar">
-        <span className="cap">Jobsite story</span>
+        <span>Jobsite story</span>
         <button
           type="button"
           className="round"

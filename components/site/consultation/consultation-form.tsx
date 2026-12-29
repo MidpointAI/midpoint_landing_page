@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { currentCampaign } from "@/lib/campaign";
 import type { ConsultationRequest } from "@/lib/consultation";
 import { sendConsultation } from "@/lib/send-consultation";
-import { ArrowRight } from "../icons";
 import { SiteLink } from "../site-link";
 import { Choices, Estimate, estimateText } from "./fields";
 import {
@@ -393,7 +392,7 @@ export function ConsultationForm({ review }: { review: boolean }) {
         <div className="mp-actions">
           {path.length > 1 ? (
             <button type="button" className="textlink" id="mp-back" onClick={() => go(path.slice(0, -1))}>
-              <ArrowRight /> Back
+              Back
             </button>
           ) : null}
           {!last && step !== "subcontractors" ? (
@@ -402,12 +401,12 @@ export function ConsultationForm({ review }: { review: boolean }) {
             </button>
           ) : null}
           {last ? (
-            <button type="submit" className="btn black" disabled={status === "sending"}>
+            <button type="submit" className="btn" disabled={status === "sending"}>
               {review ? "Request my review" : "Request a call"}
             </button>
           ) : (
-            <button type="submit" id="mp-continue" className="btn black">
-              <span>{first || answerFor(step, answers) ? "Continue" : "Skip question"}</span> <ArrowRight />
+            <button type="submit" id="mp-continue" className="btn">
+              <span>{first || answerFor(step, answers) ? "Continue" : "Skip question"}</span>
             </button>
           )}
         </div>

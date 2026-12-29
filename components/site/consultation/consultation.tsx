@@ -11,10 +11,7 @@ export function Consultation() {
     <section className="mp-intake mp-book" id="request-review">
       <div className="pad wrap mp-columns">
         <div className="mp-intro">
-          <p className="kicker">
-            {review ? "Complimentary Insurance Requirements Review" : "Book a Consultation"}
-          </p>
-          <h1 className="subhead project-title">
+          <h1 className="subhead">
             {review
               ? "Let’s look at your insurance requirements."
               : "Let’s look at one of your upcoming projects."}

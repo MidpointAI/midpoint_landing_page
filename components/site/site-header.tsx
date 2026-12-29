@@ -14,11 +14,11 @@ const LINKS = [
   { href: "/pricing", label: "Pricing" },
 ];
 
-export function Brand() {
+export function Brand({ tagline }: { tagline?: string }) {
   return (
     <Link className="brand" aria-label="Midpoint home" href="/">
       <Logo />
-      <span>Build with Confidence.</span>
+      {tagline ? <span>{tagline}</span> : null}
     </Link>
   );
 }
@@ -62,7 +62,7 @@ export function SiteHeader() {
     <header
       ref={header}
       id="top"
-      className={`site-head on-dark${scrolled ? " scrolled" : ""}${open ? " expanded" : ""}`}
+      className={`site-head${scrolled ? " scrolled" : ""}${open ? " expanded" : ""}`}
     >
       <div className="wrap navigation">
         <Brand />

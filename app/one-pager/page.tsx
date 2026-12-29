@@ -42,21 +42,15 @@ export default function OnePagerPage() {
             </p>
             <dl>
               <div>
-                <dt>
-                  <span>01</span>Signed subcontract
-                </dt>
+                <dt>Signed subcontract</dt>
                 <dd>You asked for additional insured status during the work and after completion.</dd>
               </div>
               <div>
-                <dt>
-                  <span>02</span>Certificate of insurance
-                </dt>
+                <dt>Certificate of insurance</dt>
                 <dd>The additional insured box is checked. What policy wording addresses completed work?</dd>
               </div>
               <div>
-                <dt>
-                  <span>03</span>Policy endorsements
-                </dt>
+                <dt>Policy endorsements</dt>
                 <dd>
                   Check form editions, names, conditions and project details. If the file only addresses
                   ongoing work, ask the agent for the completed operations wording.
@@ -76,7 +70,7 @@ export default function OnePagerPage() {
               <strong>You make the project decisions.</strong> Our review does not provide legal advice or
               guarantee coverage. Policy terms, facts and applicable law govern each claim.
             </p>
-            <SiteLink className="btn black" href="/book">
+            <SiteLink className="btn" href="/book">
               Book a Consultation
             </SiteLink>
           </div>

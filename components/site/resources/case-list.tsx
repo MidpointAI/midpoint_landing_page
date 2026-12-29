@@ -10,7 +10,7 @@ const inTopic = (topic: number) => courtCases.filter((c) => topic === 0 || c.top
 export function CaseList() {
   const hash = useHash();
   const [seenHash, setSeenHash] = useState("");
-  const [topic, setTopic] = useState(1);
+  const [topic, setTopic] = useState(0);
 
   // A link to one case has to show the topic it belongs to.
   if (hash !== seenHash) {
@@ -32,10 +32,9 @@ export function CaseList() {
         Showing {inTopic(topic)} cases
       </div>
       <div className="res-rows">
-        {courtCases.map(({ id, topic: caseTopic, title, place, body }, i) => (
+        {courtCases.map(({ id, topic: caseTopic, title, place, body }) => (
           <details key={id} id={id} className="mg-row mg-case" hidden={topic !== 0 && topic !== caseTopic}>
             <summary>
-              <span className="mg-idx">{String(i + 1).padStart(2, "0")}</span>
               <span className="mg-ttl">{title}</span>
               <span className="mg-loc">{place}</span>
               <span className="mg-plus" aria-hidden="true" />

@@ -5,15 +5,12 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* The Forest & Cream design. Colors, type and spacing live in forest.css. */
-@import "./styles/base.css" layer(site);
-@import "./styles/one-pager.css" layer(site);
-@import "./styles/consultation.css" layer(site);
-@import "./styles/results.css" layer(site);
-@import "./styles/comparator.css" layer(site);
-@import "./styles/editorial.css" layer(site);
+/* The Midpoint design. Colors, type and spacing live in system.css. */
+@import "./styles/system.css" layer(site);
+@import "./styles/pages.css" layer(site);
 @import "./styles/resources.css" layer(site);
-@import "./styles/forest.css" layer(site);
+@import "./styles/consultation.css" layer(site);
+@import "./styles/one-pager.css" layer(site);
 
 /* The site is light only. This keeps `dark:` utilities from following the OS. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -23,27 +20,27 @@
   color-scheme: light;
   --background: var(--cream);
   --foreground: var(--ink);
-  --card: var(--paper-light);
+  --card: var(--paper);
   --card-foreground: var(--ink);
-  --popover: var(--paper-light);
+  --popover: var(--paper);
   --popover-foreground: var(--ink);
-  --primary: var(--deep);
-  --primary-foreground: var(--buttonInk);
+  --primary: var(--forest);
+  --primary-foreground: var(--paper);
   --secondary: var(--sage);
   --secondary-foreground: var(--ink);
   --muted: var(--sage);
   --muted-foreground: var(--copy);
-  --accent: var(--deep);
-  --accent-foreground: var(--buttonInk);
+  --accent: var(--forest);
+  --accent-foreground: var(--paper);
   --destructive: oklch(0.5 0.18 28);
-  --destructive-foreground: var(--buttonInk);
-  --border: var(--mist);
-  --input: var(--mist);
-  --ring: var(--deep);
+  --destructive-foreground: var(--paper);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--forest);
   --radius: 0.25rem;
   --background-secondary: var(--sage);
   --surface: var(--sage);
-  --border-hover: color-mix(in srgb, var(--mist) 55%, var(--ink) 45%);
+  --border-hover: color-mix(in srgb, var(--line) 55%, var(--ink) 45%);
 }
 
 @theme inline {
@@ -70,13 +67,23 @@
   --color-surface: var(--surface);
   --color-border-hover: var(--border-hover);
   --font-sans: var(--sans);
-  --font-serif: var(--serif);
   --font-mono: ui-monospace, monospace;
-  --radius-sm: 3px;
-  --radius-md: 3px;
+  /* The seven type sizes. Utilities can't reach any others. */
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2.5rem;
+  --text-4xl: 2.5rem;
+  --text-5xl: 3.5rem;
+  --text-6xl: 3.5rem;
+  --radius-sm: 4px;
+  --radius-md: 4px;
   --radius-lg: var(--radius);
-  --radius-xl: 6px;
-  --radius-2xl: 6px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
 }
 
 /* Page shell and type helpers for those same pages. */
@@ -91,25 +98,29 @@
   padding-inline: --spacing(6);
 }
 @utility section-y {
-  @apply py-20 md:py-28;
+  padding-block: var(--s7);
 }
 @utility heading-1 {
-  @apply text-4xl md:text-6xl font-normal;
+  font-size: var(--h2);
+  font-weight: 700;
 }
 @utility heading-2 {
-  @apply text-3xl md:text-4xl font-normal;
+  font-size: var(--statement);
+  font-weight: 700;
 }
 @utility heading-3 {
-  @apply text-xl md:text-2xl font-normal;
+  font-size: var(--h3);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
 }
 @utility heading-4 {
-  @apply text-base font-semibold font-sans;
+  font-size: var(--body);
+  font-weight: 600;
 }
-@utility eyebrow {
-  @apply text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground;
-}
-@utility eyebrow-accent {
-  @apply text-xs font-semibold uppercase tracking-[0.14em] text-primary;
+@utility label {
+  font-size: var(--small);
+  font-weight: 600;
 }
 
 @layer base {
@@ -119,8 +130,5 @@
   /* Tailwind's reset removes these browser defaults. */
   dialog {
     margin: auto;
-  }
-  #audit ol {
-    list-style: decimal;
   }
 }

@@ -23,9 +23,9 @@ export default function LegalArticle({
     <main className="min-h-screen bg-background text-foreground">
       <PageHeader eyebrow={eyebrow} title={title} description={intro} />
       <div className="container-prose pb-20 md:pb-28">
-        <p className="eyebrow mb-8">Last updated {updated}</p>
+        <p className="label mb-8">Last updated {updated}</p>
         <nav aria-label="Contents" className="mb-12 rounded-xl border border-border bg-card p-5">
-          <p className="eyebrow mb-3">Contents</p>
+          <p className="label mb-3">Contents</p>
           <ol className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
             {sections.map((s, i) => (
               <li key={s.id}>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight } from "../icons";
 import { SiteLink } from "../site-link";
 
 const ITEMS = [
@@ -46,7 +45,6 @@ export function JobChecklist() {
     <section id="job-checklist" className="res-guide wrap guide-chapter" aria-labelledby="res-check-heading">
       <div className="res-check">
         <div>
-          <div className="kicker">Job file review</div>
           <h2 id="res-check-heading">Before the crew arrives</h2>
           <p>
             Pick a trade due to start next week. Check each item you can document. Give the rest to the person
@@ -65,7 +63,7 @@ export function JobChecklist() {
             This list clears when you reload. A checked box doesn’t confirm coverage or authorize work.
           </p>
           <SiteLink href="/one-pager" className="textlink">
-            Open the printable document guide <ArrowRight />
+            Print the Midpoint one-pager
           </SiteLink>
         </div>
         <div className="mg-ck">

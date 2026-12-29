@@ -1,14 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Gelasio } from "next/font/google";
+import { Libre_Franklin } from "next/font/google";
 import { SiteChrome } from "@/components/site/site-chrome";
 import "./globals.css";
 
-const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], display: "swap" });
-
-const gelasio = Gelasio({
-  variable: "--font-gelasio",
+const libreFranklin = Libre_Franklin({
+  variable: "--font-libre-franklin",
   subsets: ["latin"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -65,7 +62,7 @@ export const viewport: Viewport = { themeColor: "#f9f8f3" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-site className={`${dmSans.variable} ${gelasio.variable}`}>
+    <html lang="en" className={libreFranklin.variable}>
       <body>
         <SiteChrome>{children}</SiteChrome>
       </body>

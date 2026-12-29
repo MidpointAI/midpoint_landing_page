@@ -68,7 +68,6 @@ export function GuidePanels({ panels }: { panels: Record<PanelId, React.ReactNod
     <div id="contractor-guide">
       <header className="wrap resource-header" id="resource-tools">
         <div>
-          <div className="kicker">For general contractors</div>
           <h1>Resources</h1>
         </div>
         <nav className="res-links" aria-label="Resource categories">

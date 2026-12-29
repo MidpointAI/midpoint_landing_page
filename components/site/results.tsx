@@ -1,10 +1,7 @@
-"use client";
-
-import { useState } from "react";
-
 // Rounded percentage changes only. Each bar starts at its own baseline.
-const MEASURES = {
-  rate: {
+const MEASURES = [
+  {
+    id: "rate",
     label: "Reduction in rate",
     title: "General liability rate reductions",
     note: "Three contractors’ general liability rates after adopting Midpoint, compared with prior rates or quotes.",
@@ -15,7 +12,8 @@ const MEASURES = {
       { company: "C", change: 21.0, baseline: "quoted rate" },
     ],
   },
-  premium: {
+  {
+    id: "premium",
     label: "Reduction in premium",
     title: "General liability premium reductions for subcontracted work",
     note: "These premiums cover one category of subcontracted work before and after Midpoint. The cost of the work also changed. These figures exclude the rest of each policy.",
@@ -24,64 +22,42 @@ const MEASURES = {
       { company: "B", change: 48.8, baseline: "prior premium" },
     ],
   },
-} as const;
-
-type Measure = keyof typeof MEASURES;
+];
 
 export function Results() {
-  const [measure, setMeasure] = useState<Measure>("rate");
   return (
-    <section className="on-dark home-results" id="results" aria-labelledby="results-title">
+    <section className="on-dark results" id="results" aria-labelledby="results-title">
       <div className="wrap pad">
-        <div className="kicker">General liability</div>
-        <div className="section-head">
-          <h2 id="results-title">
-            Results by <em>Midpoint</em>
-          </h2>
-          <div className="measures" role="group" aria-label="What to compare">
-            {(Object.keys(MEASURES) as Measure[]).map((key) => (
-              <button
-                key={key}
-                type="button"
-                aria-pressed={key === measure}
-                aria-controls={`${key}-charts`}
-                onClick={() => setMeasure(key)}
-              >
-                {MEASURES[key].label}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div aria-live="polite" aria-atomic="true">
-          {(Object.keys(MEASURES) as Measure[]).map((key) => (
-            <div key={key} id={`${key}-charts`} hidden={key !== measure}>
-              <dl className="rate-highlights" aria-label={MEASURES[key].title}>
-                {MEASURES[key].results.map(({ company, change, baseline }) => (
-                  <div key={company} className="rate-graph">
-                    <dt className="cap">Company {company}</dt>
-                    <dd>
-                      <strong>{change.toFixed(1)}%</strong> lower than the {baseline}
-                      <div className="rate-line" aria-hidden="true">
-                        <span>Before</span>
-                        <div className="rate-track">
-                          <i />
-                        </div>
+        <h2 id="results-title">Results by Midpoint</h2>
+        {MEASURES.map(({ id, label, title, note, results }) => (
+          <div key={id} className="measure" data-label={label}>
+            <table aria-label={title}>
+              <thead>
+                <tr>
+                  <th scope="col">General liability</th>
+                  <th scope="col">{label}</th>
+                  <th scope="col">After, compared with before</th>
+                </tr>
+              </thead>
+              <tbody>
+                {results.map(({ company, change, baseline }) => (
+                  <tr key={company}>
+                    <th scope="row">Company {company}</th>
+                    <td className="figure">{change.toFixed(1)}%</td>
+                    <td>
+                      <div className="track" aria-hidden="true">
+                        <i style={{ width: `${(100 - change).toFixed(1)}%` }} />
                       </div>
-                      <div className="rate-line" aria-hidden="true">
-                        <span>After</span>
-                        <div className="rate-track">
-                          <i style={{ width: `${(100 - change).toFixed(1)}%` }} />
-                        </div>
-                      </div>
-                    </dd>
-                  </div>
+                      lower than the {baseline}
+                    </td>
+                  </tr>
                 ))}
-              </dl>
-              <p className="results-note">{MEASURES[key].note}</p>
-            </div>
-          ))}
-        </div>
-        <p className="results-note">
+              </tbody>
+            </table>
+            <p className="note">{note}</p>
+          </div>
+        ))}
+        <p className="note">
           These are selected examples. They do not establish typical savings or isolate Midpoint’s effect.
           Savings aren’t guaranteed.
         </p>

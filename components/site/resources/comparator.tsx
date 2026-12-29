@@ -60,16 +60,13 @@ export function Comparator() {
     <section className="mp-compare wrap pad" id="comparator" aria-labelledby="compare-title">
       <div className="duo compare-intro">
         <div className="copy-column">
-          <div className="kicker">Subcontract agreement comparator</div>
-          <h2 id="compare-title">
-            Benchmark your <em>subcontract.</em>
-          </h2>
+          <h2 id="compare-title">Benchmark your subcontract.</h2>
           <p>
             Explore three sample clauses from Midpoint’s 72 insurance checks. Compare each with the March 2019
             template and see what to ask your broker or attorney.
           </p>
           <SiteLink className="textlink" href="/book#request-review">
-            Complimentary Insurance Requirements Review <ArrowRight />
+            Complimentary insurance requirements review
           </SiteLink>
           <p className="compare-note">
             These examples compare wording only. Your broker can review the actual policies. Ask your attorney
@@ -78,8 +75,8 @@ export function Comparator() {
         </div>
         <figure className="compare-finding">
           <figcaption>
-            <span className="cap">
-              Example {String(active + 1).padStart(2, "0")} / {String(EXAMPLES.length).padStart(2, "0")}
+            <span>
+              Example {active + 1} of {EXAMPLES.length}
             </span>
             <span className="compare-arrows">
               <button className="round" type="button" aria-label="Previous clause" onClick={() => move(-1)}>

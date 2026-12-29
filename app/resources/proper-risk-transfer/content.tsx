@@ -3,12 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  ShieldCheck,
   AlertTriangle,
-  Eye,
-  FileText,
   Check,
-  CheckCircle2,
   ArrowLeft,
   Download,
   Share2,
@@ -68,9 +64,6 @@ export function ProperRiskTransferContent() {
 
           <div>
             <div className="flex items-start gap-4 mb-6">
-              <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 text-primary">
-                <ShieldCheck className="w-7 h-7" />
-              </div>
               <div>
                 <h1 className="heading-1 text-foreground">
                   Proper Risk Transfer
@@ -107,8 +100,8 @@ export function ProperRiskTransferContent() {
             </div>
 
             {/* Intro callout */}
-            <div className="rounded-xl border border-primary/20 bg-primary/5 p-5 md:p-6 mt-8 mb-10">
-              <p className="text-base md:text-lg leading-relaxed text-foreground/90">
+            <div className="rounded-xl border border-border bg-card p-5 md:p-6 mt-8 mb-10">
+              <p className="text-base md:text-lg leading-relaxed text-muted-foreground">
                 Proper risk transfer ensures that when a subcontractor causes
                 damage or injury,{" "}
                 <span className="font-semibold text-foreground">
@@ -122,7 +115,7 @@ export function ProperRiskTransferContent() {
 
           <div className="h-px bg-border/30 mb-10" />
 
-          <p className="eyebrow-accent mb-8">
+          <p className="label mb-8">
             The Risk Transfer Flow
           </p>
 
@@ -194,28 +187,24 @@ export function ProperRiskTransferContent() {
           />
 
           {/* Critical Section */}
-          <div className="rounded-xl border border-yellow-500/30 bg-yellow-500/5 p-6 md:p-8 my-10">
+          <div className="rounded-xl border border-border bg-card p-6 md:p-8 my-10">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-yellow-500/10 flex items-center justify-center flex-shrink-0">
-                <AlertTriangle className="w-4 h-4 text-chart-4" />
-              </div>
-              <span className="eyebrow text-chart-4">
+              <span className="label text-foreground">
                 Critical — Often Overlooked
               </span>
             </div>
             <h3 className="heading-3 text-foreground mb-3">
               Request Exclusions List & GL Rating Pages
             </h3>
-            <p className="text-base text-foreground/70 leading-relaxed mb-6">
+            <p className="text-base text-muted-foreground leading-relaxed mb-6">
               The COI and endorsements only tell part of the story. Exclusions
               and GL rating pages reveal hidden gaps that won&apos;t appear
               anywhere else — and could leave your client fully exposed at claim
               time.
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
-              <div className="rounded-lg border border-border/30 bg-background/50 p-5">
+              <div className="rounded-lg border border-border bg-background/50 p-5">
                 <div className="flex items-center gap-2 mb-2">
-                  <Eye className="w-4 h-4 text-primary" />
                   <h4 className="heading-4 text-foreground">
                     Why Exclusions Matter
                   </h4>
@@ -225,9 +214,8 @@ export function ProperRiskTransferContent() {
                   performed. None of this appears on the COI.
                 </p>
               </div>
-              <div className="rounded-lg border border-border/30 bg-background/50 p-5">
+              <div className="rounded-lg border border-border bg-background/50 p-5">
                 <div className="flex items-center gap-2 mb-2">
-                  <FileText className="w-4 h-4 text-primary" />
                   <h4 className="heading-4 text-foreground">
                     Why GL Rating Pages Matter
                   </h4>
@@ -266,19 +254,16 @@ export function ProperRiskTransferContent() {
           />
 
           {/* Step 5 - Success */}
-          <div className="rounded-xl border border-primary/30 bg-primary/5 p-6 md:p-8 mt-10">
+          <div className="rounded-xl border border-border bg-card p-6 md:p-8 mt-10">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                <CheckCircle2 className="w-5 h-5 text-primary" />
-              </div>
-              <span className="eyebrow text-primary block">
+              <span className="label text-primary block">
                 Step 5 — Risk Successfully Transferred
               </span>
             </div>
             <h3 className="heading-3 text-foreground mb-3">
               The GC Is Protected — Coverage Responds Correctly
             </h3>
-            <p className="text-base text-foreground/70 leading-relaxed">
+            <p className="text-base text-muted-foreground leading-relaxed">
               When all documents are in place, verified, and current — the
               subcontractor&apos;s policy responds first. The GC&apos;s policy
               is protected and claims are handled by the party responsible for
@@ -289,7 +274,7 @@ export function ProperRiskTransferContent() {
           </div>
 
           {/* Back to resources */}
-          <div className="mt-16 pt-8 border-t border-border/20 text-center">
+          <div className="mt-16 pt-8 border-t border-border text-center">
             <Button asChild variant="link" size="sm">
               <Link href="/resources">
                 <ArrowLeft />
@@ -325,11 +310,11 @@ function StandaloneStep({
   return (
     <div className="mb-10">
       <div className="flex items-start gap-4 mb-4">
-        <div className="w-10 h-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center flex-shrink-0 text-primary font-bold text-sm">
+        <div className="w-10 flex-shrink-0 text-4xl leading-none font-bold">
           {number}
         </div>
         <div>
-          <span className="eyebrow text-primary block mb-1">
+          <span className="label text-primary block mb-1">
             {badge}
           </span>
           <h2 className="heading-3 text-foreground">
@@ -338,7 +323,7 @@ function StandaloneStep({
         </div>
       </div>
 
-      <p className="text-base md:text-lg text-foreground/70 leading-relaxed ml-14 mb-5">
+      <p className="text-base md:text-lg text-muted-foreground leading-relaxed ml-14 mb-5">
         {description}
       </p>
 
@@ -348,11 +333,11 @@ function StandaloneStep({
             {cards.map((card) => (
               <div
                 key={card.title}
-                className="rounded-lg border border-border/30 p-5"
+                className="rounded-lg border border-border p-5"
               >
-                <h4 className="heading-4 text-foreground mb-2">
+                <h3 className="heading-4 text-foreground mb-2">
                   {card.title}
-                </h4>
+                </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   {card.content}
                 </p>
@@ -374,7 +359,7 @@ function StandaloneStep({
               <div className="space-y-2">
                 {warnings.map((item) => (
                   <div key={item} className="flex items-start gap-3">
-                    <AlertTriangle className="w-4 h-4 text-chart-4 flex-shrink-0 mt-0.5" />
+                    <AlertTriangle className="w-4 h-4 text-foreground flex-shrink-0 mt-0.5" />
                     <span className="text-sm text-muted-foreground">
                       {item}
                     </span>
@@ -386,9 +371,9 @@ function StandaloneStep({
         )}
 
         {callout && (
-          <div className="rounded-lg border border-border/30 bg-card/50 p-5 mt-4">
-            <p className="text-sm text-foreground/80 leading-relaxed">
-              <span className="font-medium">&cularr;</span> {callout}
+          <div className="rounded-lg border border-border bg-card/50 p-5 mt-4">
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {callout}
             </p>
           </div>
         )}
@@ -401,7 +386,7 @@ function StandaloneCheckItem({ text }: { text: string }) {
   return (
     <div className="flex items-start gap-3">
       <Check className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-      <span className="text-sm text-foreground/80">{text}</span>
+      <span className="text-sm text-muted-foreground">{text}</span>
     </div>
   );
 }

@@ -15,13 +15,10 @@ export const metadata: Metadata = {
 export default function TeamPage() {
   return (
     <main>
-      <section className="wrap pad folio">
-        <div className="kicker">Our team &nbsp; / &nbsp; Tyler’s story</div>
+      <section className="wrap pad founding">
         <div className="duo">
-          <h1>
-            Why we built <em>Midpoint.</em>
-          </h1>
-          <div className="copy-column">
+          <h1>Why we built Midpoint.</h1>
+          <div className="prose">
             <p>
               Early in my insurance career, I started working exclusively with general contractors. When
               claims came in, I kept seeing the same pattern.
@@ -36,7 +33,7 @@ export default function TeamPage() {
               keep calling the agents.
             </p>
             <p>That’s why we built Midpoint. To do that work for them.</p>
-            <p className="byline">Tyler Woodruff &nbsp; / &nbsp; Co-Founder &amp; President</p>
+            <p className="byline">Tyler Woodruff, Co-Founder &amp; President</p>
           </div>
         </div>
       </section>

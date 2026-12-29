@@ -7,7 +7,6 @@ export function PolicyGuide() {
         aria-labelledby="res-policy-heading"
       >
         <div className="res-h">
-          <div className="kicker">Four questions</div>
           <h2 id="res-policy-heading">What does the policy require?</h2>
           <p>
             Ask your agent to walk you through the conditions, exclusions and limitations in your own policy.
@@ -17,7 +16,6 @@ export function PolicyGuide() {
         <div className="res-rows">
           <details className="mg-row mg-pol" id="ml-policy-1">
             <summary>
-              <span className="mg-idx">01</span>
               <span className="mg-ttl">Do both sides need to sign before work begins?</span>
               <span className="mg-plus" aria-hidden="true"></span>
             </summary>
@@ -42,21 +40,20 @@ export function PolicyGuide() {
                   rel="noopener noreferrer"
                   href="https://www.nycourts.gov/reporter/3dseries/2026/2026_00443.htm"
                 >
-                  Garcia · N.Y. App. Div., note 2 and text <span aria-hidden="true">↗</span>
+                  Garcia · N.Y. App. Div., note 2 and text
                 </a>
                 <a
                   target="_blank"
                   rel="noopener noreferrer"
                   href="https://www.aboulaw.com/news/2026/09/pursuing-additional-insured-coverage/"
                 >
-                  Aboulafia Law · Reading the endorsement <span aria-hidden="true">↗</span>
+                  Aboulafia Law · Reading the endorsement
                 </a>
               </div>
             </div>
           </details>
           <details className="mg-row mg-pol" id="ml-policy-2">
             <summary>
-              <span className="mg-idx">02</span>
               <span className="mg-ttl">What do I need on file before a subcontractor starts?</span>
               <span className="mg-plus" aria-hidden="true"></span>
             </summary>
@@ -89,14 +86,13 @@ export function PolicyGuide() {
                   rel="noopener noreferrer"
                   href="https://www.k2constructionins.com/wp-content/uploads/2021/07/FSIC-CG-14-00-06-21-SUBCONTRACTORS-AND-INDEPENDENT-CONTRACTORS-CONDITIONAL-COVERAGE.pdf#page=1"
                 >
-                  Sample policy requirements (PDF) <span aria-hidden="true">↗</span>
+                  Sample policy requirements (PDF)
                 </a>
               </div>
             </div>
           </details>
           <details className="mg-row mg-pol" id="ml-policy-4">
             <summary>
-              <span className="mg-idx">03</span>
               <span className="mg-ttl">Will my extra insurance pay if the first policy runs out?</span>
               <span className="mg-plus" aria-hidden="true"></span>
             </summary>
@@ -121,21 +117,20 @@ export function PolicyGuide() {
                   rel="noopener noreferrer"
                   href="https://my.btisinc.com/Portals/0/Forms/Excess/Axis/10134670524.pdf#page=1"
                 >
-                  AXIS · Contractor or subcontractor management <span aria-hidden="true">↗</span>
+                  AXIS · Contractor or subcontractor management
                 </a>
                 <a
                   target="_blank"
                   rel="noopener noreferrer"
                   href="https://www.hhmrlaw.com/what-to-look-for-in-subcontractor-warranty-endorsements.html"
                 >
-                  HHMR · Warranty endorsements <span aria-hidden="true">↗</span>
+                  HHMR · Warranty endorsements
                 </a>
               </div>
             </div>
           </details>
           <details className="mg-row mg-pol" id="ml-policy-5">
             <summary>
-              <span className="mg-idx">04</span>
               <span className="mg-ttl">Who pays to redo faulty work?</span>
               <span className="mg-plus" aria-hidden="true"></span>
             </summary>
@@ -163,21 +158,21 @@ export function PolicyGuide() {
                   rel="noopener noreferrer"
                   href="https://www.mofbinsurance.com/Content/PDFs/PolicyForms/CPP/CG2294%201001.pdf"
                 >
-                  CG 22 94 · Form <span aria-hidden="true">↗</span>
+                  CG 22 94 · Form
                 </a>
                 <a
                   target="_blank"
                   rel="noopener noreferrer"
                   href="https://www.govinfo.gov/content/pkg/USCOURTS-ca11-13-10138/pdf/USCOURTS-ca11-13-10138-0.pdf#page=15"
                 >
-                  J.B.D. · 11th Cir. 2014, unpublished, pp. 8, 15–16, 25 <span aria-hidden="true">↗</span>
+                  J.B.D. · 11th Cir. 2014, unpublished, pp. 8, 15–16, 25
                 </a>
                 <a
                   target="_blank"
                   rel="noopener noreferrer"
                   href="https://www.smithcurrie.com/wp-content/uploads/2017/08/Insurance-Bonding-Risk-Management-Johnston-Zumstein.pdf#page=48"
                 >
-                  Smith Currie · Slide 48 <span aria-hidden="true">↗</span>
+                  Smith Currie · Slide 48
                 </a>
               </div>
             </div>
@@ -195,7 +190,7 @@ export function PolicyGuide() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              IRMI · What Does “Arising Out of Work” Really Mean? <span aria-hidden="true">↗</span>
+              IRMI · What Does “Arising Out of Work” Really Mean?
             </a>
           </div>
         </div>
@@ -212,10 +207,10 @@ export function PolicyGuide() {
             </p>
             <div className="mg-links">
               <a target="_blank" rel="noopener noreferrer" href="https://www.azleg.gov/ars/20/00443-03.htm">
-                A.R.S. § 20-443.03 <span aria-hidden="true">↗</span>
+                A.R.S. § 20-443.03
               </a>
               <a target="_blank" rel="noopener noreferrer" href="https://www.azleg.gov/ars/32/01159-01.htm">
-                A.R.S. § 32-1159.01(C)–(F) <span aria-hidden="true">↗</span>
+                A.R.S. § 32-1159.01(C)–(F)
               </a>
             </div>
           </div>
@@ -223,7 +218,6 @@ export function PolicyGuide() {
       </section>
       <section id="claims-data" className="res-guide wrap guide-chapter" aria-labelledby="res-data-heading">
         <div className="res-h">
-          <div className="kicker">Claim costs and frequency</div>
           <h2 id="res-data-heading">Which claims come up most often?</h2>
           <p>
             What an insurer counts, what owners dispute and what a builder spends are three different
@@ -232,7 +226,7 @@ export function PolicyGuide() {
         </div>
         <div className="res-stats">
           <article>
-            <div className="cap">Water damage</div>
+            <p className="topic">Water damage</p>
             <h3>About one-third</h3>
             <p>
               Nationwide attributed about one-third of contractors’ general liability losses to water. The
@@ -248,19 +242,19 @@ export function PolicyGuide() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Nationwide · Water monitoring <span aria-hidden="true">↗</span>
+                Nationwide · Water monitoring
               </a>
               <a
                 href="https://www.epa.gov/system/files/documents/2023-08/ws-homes-TRM-1-FreeofLeaksTechSheet.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                EPA · Leak checks <span aria-hidden="true">↗</span>
+                EPA · Leak checks
               </a>
             </div>
           </article>
           <article>
-            <div className="cap">Jobsite injuries</div>
+            <p className="topic">Jobsite injuries</p>
             <h3>Slips and falls</h3>
             <p>
               In Zurich’s five-year sample ending in 2020, general incidents on the premises and slips and
@@ -277,12 +271,12 @@ export function PolicyGuide() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Zurich data · WTW presentation, slide 8 <span aria-hidden="true">↗</span>
+                Zurich data · WTW presentation, slide 8
               </a>
             </div>
           </article>
           <article>
-            <div className="cap">Construction defects</div>
+            <p className="topic">Construction defects</p>
             <h3>365 claims</h3>
             <p>
               D.R. Horton reported a total cost of $90.5 million to resolve 365 construction defect claims in
@@ -298,12 +292,12 @@ export function PolicyGuide() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                D.R. Horton · 2026 annual filing <span aria-hidden="true">↗</span>
+                D.R. Horton · 2026 annual filing
               </a>
             </div>
           </article>
           <article>
-            <div className="cap">Owners and contractors</div>
+            <p className="topic">Owners and contractors</p>
             <h3>Different priorities</h3>
             <p>
               In a 2016 U.S. survey, 44% of general contractors who had a claim or dispute ranked
@@ -320,7 +314,7 @@ export function PolicyGuide() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Dodge · Survey results, pp. 8–9 and 60 <span aria-hidden="true">↗</span>
+                Dodge · Survey results, pp. 8–9 and 60
               </a>
             </div>
           </article>

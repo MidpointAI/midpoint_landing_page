@@ -1,15 +1,12 @@
-import { ArrowRight } from "@/components/site/icons";
 import { SiteLink } from "@/components/site/site-link";
-import { DocTabs } from "@/components/site/doc-tabs";
+import { DocumentSheet, Flag, Ticked } from "@/components/site/document-sheet";
 
 export function FloodStory() {
   return (
     <>
       <article id="plumber" className="example">
         <div className="copy-column">
-          <h2 id="plumber-title">
-            A $6&nbsp;million home flooded <em>on closing day.</em>
-          </h2>
+          <h2 id="plumber-title">A $6&nbsp;million home flooded on closing day.</h2>
           <p>
             Around 6 a.m. on closing day, the cleaners arrived to tidy up the house before the builder was due
             to hand the keys to the homeowner. When they opened the door, water poured out.
@@ -58,11 +55,11 @@ export function FloodStory() {
             <strong>Those are questions worth asking before a loss occurs.</strong>
           </p>
           <SiteLink className="textlink" href="/resources#comparator">
-            Benchmark your subcontract <ArrowRight />
+            Benchmark your subcontract
           </SiteLink>
           <div className="field-source">
             <SiteLink className="source-link" href="/resources#ml-faucet">
-              Read the separate faucet case <ArrowRight />
+              Read the separate faucet case
             </SiteLink>
           </div>
           <div className="field-source">
@@ -72,63 +69,50 @@ export function FloodStory() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Nationwide on water damage in construction <span aria-hidden="true">↗</span>
+              Nationwide on water damage in construction
             </a>
           </div>
         </div>
-        <DocTabs
-          className="case"
-          label="Compare the insurance documents"
-          tabs={["Contract", "Certificate", "Endorsements"]}
-          panels={[
-            <div key="0" className="paper">
-              <div className="paperhead cap">
-                Signed subcontract <span>01 / 03</span>
-              </div>
-              <h3>Insurance requirements</h3>
+        <figure className="file file-story">
+          <figcaption>Sample documents</figcaption>
+          <div className="sheets">
+            <DocumentSheet title="Signed subcontract" details={[["Section", "Insurance requirements"]]}>
               <p>
-                The subcontractor shall name the general contractor as an additional insured for{" "}
-                <mark>ongoing and completed operations.</mark>
+                The subcontractor shall name the general contractor as an additional insured for ongoing and
+                completed operations.
               </p>
-              <p className="finding">
+              <p>
                 <strong>What you asked for</strong> You asked for coverage while the plumber was working and
                 after the job was done.
               </p>
-            </div>,
-            <div key="1" className="paper">
-              <div className="paperhead cap">
-                Certificate of insurance <span>02 / 03</span>
-              </div>
-              <h3>Commercial general liability</h3>
-              <p className="fake-row">
-                <span>Additional insured</span>
-                <mark>Yes &nbsp; ✓</mark>
-              </p>
-              <p className="finding">
+            </DocumentSheet>
+            <DocumentSheet
+              title="Certificate of insurance"
+              details={[["Coverage", "Commercial general liability"]]}
+            >
+              <Ticked>Additional insured</Ticked>
+              <p>
                 <strong>What’s still missing</strong> The checked box doesn’t tell you whether the policy
                 covers completed work.
               </p>
-            </div>,
-            <div key="2" className="paper">
-              <div className="paperhead cap">
-                Policy endorsements <span>03 / 03</span>
-              </div>
-              <h3>Additional insured</h3>
-              <p className="fake-row">
-                <span>CG 20 10 (12/19) &nbsp; Ongoing</span>Received
+            </DocumentSheet>
+            <DocumentSheet
+              title="Policy endorsements"
+              details={[
+                ["CG 20 10 (12/19)", "Ongoing. Received."],
+                ["CG 20 37 (12/19)", "Completed. Requested."],
+              ]}
+            >
+              <p>
+                The form for <Flag>completed operations</Flag> isn’t in the file.
               </p>
-              <p className="fake-row">
-                <span>CG 20 37 (12/19) &nbsp; Completed</span>
-                <mark>Requested</mark>
-              </p>
-              <p className="finding">
+              <p>
                 <strong>Who makes the call?</strong> We do. We ask the agent for the completed operations form
                 or equivalent wording. We check the edition, listed parties and project details.
               </p>
-            </div>,
-          ]}
-          footer="Sample documents"
-        />
+            </DocumentSheet>
+          </div>
+        </figure>
       </article>
     </>
   );
