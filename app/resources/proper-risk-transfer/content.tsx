@@ -55,7 +55,7 @@ export function ProperRiskTransferContent() {
           <div>
             <Link
               href="/resources"
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-8"
+              className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-8"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Resources
@@ -275,7 +275,7 @@ export function ProperRiskTransferContent() {
 
           {/* Back to resources */}
           <div className="mt-16 pt-8 border-t border-border text-center">
-            <Button asChild variant="link" size="sm">
+            <Button asChild variant="link">
               <Link href="/resources">
                 <ArrowLeft />
                 Back to all resources

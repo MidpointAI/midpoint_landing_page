@@ -1,7 +1,9 @@
 /*
  * The design system. Every page draws from these values and nothing else.
+ * DESIGN.md explains the reasons and lists the components.
  *
- * Type     14 16 18 24 40 56 80. Phones swap 80, 56 and 40 for 44, 32 and 24.
+ * Type     72 48 32 in Hedvig Letters Serif; 24 20 18 16 14 in Libre Franklin
+ * Grid     12 columns, 24 between, 1200 wide. Layouts are split, index, pair, thirds.
  * Space    4 8 16 24 40 64 96
  * Color    one green for actions, one red for problems in a document
  */
@@ -23,14 +25,23 @@
   --mark-olive: #526a42; /* logo on cream */
   --mark-lime: #c9ff64; /* logo on night, and nowhere else */
 
-  --note: 0.875rem;
-  --small: 1rem;
+  --display: 4.5rem;
+  --title: 3rem;
+  --subtitle: 2rem;
+  --heading: 1.5rem;
+  --subheading: 1.25rem;
   --body: 1.125rem;
-  --lead: 1.5rem;
-  --h3: 1.5rem;
-  --statement: 2.5rem;
-  --h2: 3.5rem;
-  --h1: 5rem;
+  --small: 1rem;
+  --note: 0.875rem;
+
+  /* Size, line height and face together. Tracking tightens as type grows. */
+  --type-display: 400 var(--display) / 1 var(--serif);
+  --type-title: 400 var(--title) / 1.05 var(--serif);
+  --type-subtitle: 400 var(--subtitle) / 1.15 var(--serif);
+  --type-heading: 600 var(--heading) / 1.33 var(--sans);
+  --type-subheading: 600 var(--subheading) / 1.33 var(--sans);
+  --tight: -0.022em; /* display and title */
+  --snug: -0.012em; /* subtitle, heading and subheading */
 
   --s1: 0.25rem;
   --s2: 0.5rem;
@@ -40,26 +51,30 @@
   --s6: 4rem;
   --s7: 6rem;
 
+  --serif: var(--font-hedvig), Georgia, serif;
   --sans: var(--font-libre-franklin), Arial, sans-serif;
-  --gutter: var(--s5);
-  --width: min(100% - var(--gutter) * 2, 78rem);
+  --gutter: var(--s5); /* page margin */
+  --gap: var(--s4); /* between columns */
+  --width: min(100% - var(--gutter) * 2, 75rem);
   --bar: 5rem;
   --radius-control: 4px;
 }
 @media (max-width: 1100px) {
   :root {
-    --h1: 3.5rem;
-    --h2: 2.5rem;
+    --display: 3.5rem;
+    --title: 2.5rem;
     --s7: 4rem;
   }
 }
 @media (max-width: 700px) {
   :root {
-    --h1: 2.75rem;
-    --h2: 2rem;
-    --statement: 1.5rem;
-    --lead: 1.125rem;
+    --display: 2.5rem;
+    --title: 2rem;
+    --subtitle: 1.5rem;
+    --heading: 1.25rem;
+    --subheading: 1.125rem;
     --gutter: var(--s4);
+    --gap: var(--s3);
     --s6: 2.5rem;
     --bar: 4rem;
   }
@@ -75,7 +90,8 @@ body {
   margin: 0;
   background: var(--cream);
   color: var(--ink);
-  font: 400 var(--body) / 1.55 var(--sans);
+  font: 400 var(--body) / 1.6 var(--sans);
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
 h1,
@@ -93,21 +109,16 @@ ul {
 }
 h1,
 h2 {
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
+  font: var(--type-title);
+  letter-spacing: var(--tight);
   text-wrap: balance;
 }
 h1 {
-  font-size: var(--h1);
-}
-h2 {
-  font-size: var(--h2);
+  font: var(--type-display);
 }
 h3 {
-  font-size: var(--h3);
-  font-weight: 700;
-  line-height: 1.25;
+  font: var(--type-subheading);
+  letter-spacing: var(--snug);
   text-wrap: balance;
 }
 p {
@@ -194,14 +205,39 @@ img {
   background: var(--night);
   color: var(--on-dark);
 }
-.duo {
+/*
+ * The grid. Every layout is 12 columns, and a right-hand column starts on
+ * column 8 (split) or column 6 (index). Below 900px they all stack.
+ */
+.split,
+.index,
+.pair,
+.thirds {
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: var(--s6);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s4) var(--gap);
   align-items: start;
 }
-.duo > * {
-  min-width: 0;
+.split > :nth-child(odd) {
+  grid-column: 1 / span 7;
+}
+.split > :nth-child(even) {
+  grid-column: 8 / -1;
+}
+.index > :nth-child(odd) {
+  grid-column: 1 / span 4;
+}
+.index > :nth-child(even) {
+  grid-column: 6 / -1;
+}
+.pair > :nth-child(odd) {
+  grid-column: 1 / span 5;
+}
+.pair > :nth-child(even) {
+  grid-column: 7 / span 5;
+}
+.thirds > * {
+  grid-column: span 4;
 }
 .prose p,
 .copy-column p {
@@ -233,9 +269,8 @@ img {
   color: var(--on-dark-copy);
 }
 @media (max-width: 900px) {
-  .duo {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--s4);
+  :is(.split, .index, .pair, .thirds) > :nth-child(n) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -318,8 +353,8 @@ img {
   margin-bottom: var(--s3);
   padding-bottom: var(--s2);
   border-bottom: 2px solid var(--ink);
-  font-size: var(--body);
-  font-weight: 700;
+  font: var(--type-subheading);
+  letter-spacing: var(--snug);
 }
 .sheet dl {
   display: grid;
@@ -363,12 +398,6 @@ img {
   padding-block: var(--s6);
   background: var(--sage);
 }
-.sheets {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s4);
-  align-items: start;
-}
 .sheets .sheet:nth-child(2) {
   margin-top: var(--s4);
 }
@@ -378,7 +407,7 @@ img {
 .file figcaption {
   max-width: 36em;
   margin-top: var(--s5);
-  font-size: var(--lead);
+  font-size: var(--heading);
   line-height: 1.4;
 }
 .desk {
@@ -387,8 +416,7 @@ img {
 }
 @media (max-width: 900px) {
   .sheets {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--s3);
+    row-gap: var(--s3);
   }
   .sheets .sheet:nth-child(n) {
     margin-top: 0;
@@ -409,20 +437,13 @@ img {
   border-bottom: 1px solid var(--line);
 }
 .ledger > div {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: var(--s2) var(--s6);
+  row-gap: var(--s2);
   padding-block: var(--s4);
   border-top: 1px solid var(--line);
 }
 .ledger p {
   max-width: 65ch;
   color: var(--copy);
-}
-@media (max-width: 700px) {
-  .ledger > div {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* Tabs */

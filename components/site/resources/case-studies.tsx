@@ -6,7 +6,7 @@ export function CourtCases() {
   return (
     <>
       <section id="court-cases" className="res-guide wrap guide-chapter" aria-labelledby="feature-case">
-        <div className="res-lead on-dark">
+        <div className="split res-lead on-dark">
           <div>
             <h2 id="feature-case">
               Twelve buildings.
@@ -40,7 +40,7 @@ export function CourtCases() {
           <summary>
             Why could the builder’s insurer refuse?<span className="mg-plus" aria-hidden="true"></span>
           </summary>
-          <div className="res-cols">
+          <div className="pair res-cols">
             <div>
               <h3>What the court found</h3>
               <p>

@@ -224,7 +224,7 @@ export function PolicyGuide() {
             questions. These studies don’t establish one national ranking for all general contractors.
           </p>
         </div>
-        <div className="res-stats">
+        <div className="pair res-stats">
           <article>
             <p className="topic">Water damage</p>
             <h3>About one-third</h3>

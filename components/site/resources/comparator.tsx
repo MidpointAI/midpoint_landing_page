@@ -58,7 +58,7 @@ export function Comparator() {
 
   return (
     <section className="mp-compare wrap pad" id="comparator" aria-labelledby="compare-title">
-      <div className="duo compare-intro">
+      <div className="index">
         <div className="copy-column">
           <h2 id="compare-title">Benchmark your subcontract.</h2>
           <p>

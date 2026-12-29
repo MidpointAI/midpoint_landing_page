@@ -65,7 +65,7 @@ export function PlumberFile() {
   return (
     <figure className="file">
       <div className="wrap">
-        <div className="sheets">
+        <div className="thirds sheets">
           <SubcontractSheet flagged />
           <DocumentSheet
             title="Certificate of insurance"

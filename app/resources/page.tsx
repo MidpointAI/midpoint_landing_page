@@ -30,7 +30,7 @@ export default function ResourcesPage() {
         panels={{
           "case-studies": (
             <>
-              <section className="wrap flood-feature" aria-labelledby="flood-headline">
+              <section className="wrap pair flood-feature" aria-labelledby="flood-headline">
                 <div className="copy-column">
                   <h2 id="flood-headline">A $6&nbsp;million home flooded on closing day.</h2>
                   <p>
@@ -80,7 +80,7 @@ export default function ResourcesPage() {
                 <SiteLink href="/resources#claims-data">Claims data</SiteLink>{" "}
                 <SiteLink href="/resources#terms">Insurance terms</SiteLink>
               </nav>
-              <div className="wrap pad resource-guides">
+              <div className="wrap pad pair resource-guides">
                 <section id="guide" className="copy-column">
                   <h2>What did the sub agree to carry?</h2>
                   <p>

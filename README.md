@@ -26,7 +26,7 @@ npx tsc --noEmit
 
 - `app/` — routes. Home, `/how-it-works`, `/pricing`, `/team`, `/resources`, `/book`, `/one-pager`, the legal pages, and partner landing pages such as `/olive-and-vine`. Old addresses redirect in `next.config.ts`.
 - `components/site/` — the Forest & Cream design: header, footer, home sections, the resource guide (`resources/`) and the consultation form (`consultation/`). The form's questions are in `consultation/questions.ts`.
-- `app/styles/` — the design's CSS. Colors, type and spacing tokens are at the top of `forest.css`.
+- `app/styles/` — the design's CSS. Tokens, the type scale and the grid are in `system.css`. See `DESIGN.md` before adding a page or a component.
 - `app/globals.css` — Tailwind setup and the shadcn tokens used by the legal, risk transfer and checkout pages.
 - `public/media/` — photos, screenshots and the endorsement video.
 

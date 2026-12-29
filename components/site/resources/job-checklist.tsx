@@ -43,7 +43,7 @@ export function JobChecklist() {
 
   return (
     <section id="job-checklist" className="res-guide wrap guide-chapter" aria-labelledby="res-check-heading">
-      <div className="res-check">
+      <div className="index res-check">
         <div>
           <h2 id="res-check-heading">Before the crew arrives</h2>
           <p>

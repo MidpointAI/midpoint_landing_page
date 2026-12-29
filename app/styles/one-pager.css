@@ -50,12 +50,11 @@
   padding: var(--s5) var(--s6) var(--s6);
 }
 .brief h1 {
-  font-size: 2.5rem;
+  font: var(--type-title);
 }
 .brief h2 {
-  font-size: var(--h3);
-  letter-spacing: 0;
-  line-height: 1.25;
+  font: var(--type-heading);
+  letter-spacing: var(--snug);
 }
 .brief p {
   color: var(--copy);
@@ -111,9 +110,6 @@
   }
   .brief-body {
     padding: var(--s4);
-  }
-  .brief h1 {
-    font-size: var(--h2);
   }
   .brief dl > div {
     grid-template-columns: minmax(0, 1fr);

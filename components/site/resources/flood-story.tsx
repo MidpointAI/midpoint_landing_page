@@ -75,7 +75,7 @@ export function FloodStory() {
         </div>
         <figure className="file file-story">
           <figcaption>Sample documents</figcaption>
-          <div className="sheets">
+          <div className="thirds sheets">
             <DocumentSheet title="Signed subcontract" details={[["Section", "Insurance requirements"]]}>
               <p>
                 The subcontractor shall name the general contractor as an additional insured for ongoing and

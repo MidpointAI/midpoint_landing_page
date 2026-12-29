@@ -37,7 +37,7 @@ const STORIES = [
 export function CustomerStories() {
   return (
     <section className="wrap pad stories" id="customer-stories" aria-labelledby="stories-title">
-      <div className="stories-head">
+      <div className="split stories-head">
         <h2 id="stories-title">What builders say</h2>
         <p>
           We manage thousands of subcontractors nationwide and have processed tens of thousands of documents.

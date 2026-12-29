@@ -5,7 +5,7 @@ import { FilmButton } from "./media-viewer";
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="headline">
-      <div className="wrap hero-top">
+      <div className="wrap split hero-top">
         <h1 id="headline">
           Your system says <br />
           they’re compliant. <br />

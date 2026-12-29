@@ -10,7 +10,7 @@ export function HomePage({ welcome }: { welcome?: string }) {
     <main>
       {welcome ? <div className="campaign">{welcome}</div> : null}
       <Hero />
-      <section className="pad wrap duo" id="inside">
+      <section className="pad wrap split" id="inside">
         <h2>“We already track certificates.”</h2>
         <div className="prose">
           <p>

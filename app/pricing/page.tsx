@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function PricingPage() {
   return (
     <main>
-      <section className="wrap pad opening">
+      <section className="wrap pad split opening">
         <div>
           <h1>Predictable pricing. Built around your business.</h1>
           <p>

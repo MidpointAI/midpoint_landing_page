@@ -16,7 +16,7 @@ export function Questions({
       {intro}
       <div className="ledger">
         {items.map(({ question, answer }) => (
-          <div key={question}>
+          <div key={question} className="index">
             <h3>{question}</h3>
             <div>{answer}</div>
           </div>

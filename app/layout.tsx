@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Libre_Franklin } from "next/font/google";
+import { Hedvig_Letters_Serif, Libre_Franklin } from "next/font/google";
 import { SiteChrome } from "@/components/site/site-chrome";
 import "./globals.css";
 
 const libreFranklin = Libre_Franklin({
   variable: "--font-libre-franklin",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const hedvig = Hedvig_Letters_Serif({
+  variable: "--font-hedvig",
+  subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
@@ -62,7 +69,7 @@ export const viewport: Viewport = { themeColor: "#f9f8f3" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={libreFranklin.variable}>
+    <html lang="en" className={`${libreFranklin.variable} ${hedvig.variable}`}>
       <body>
         <SiteChrome>{children}</SiteChrome>
       </body>

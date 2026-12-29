@@ -16,7 +16,7 @@ export default function TeamPage() {
   return (
     <main>
       <section className="wrap pad founding">
-        <div className="duo">
+        <div className="split">
           <h1>Why we built Midpoint.</h1>
           <div className="prose">
             <p>

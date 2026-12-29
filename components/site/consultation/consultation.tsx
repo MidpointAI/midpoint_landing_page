@@ -9,7 +9,7 @@ export function Consultation() {
   const review = useHash() === "request-review";
   return (
     <section className="mp-intake mp-book" id="request-review">
-      <div className="pad wrap mp-columns">
+      <div className="pad wrap index mp-columns">
         <div className="mp-intro">
           <h1 className="subhead">
             {review

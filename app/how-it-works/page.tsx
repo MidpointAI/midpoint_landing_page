@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function HowItWorksPage() {
   return (
     <main>
-      <section className="wrap pad opening">
+      <section className="wrap pad split opening">
         <div>
           <h1>Copy us on the signed subcontract.</h1>
           <p>As long as you can send us a signed contract, Midpoint will handle the rest.</p>
@@ -32,7 +32,7 @@ export default function HowItWorksPage() {
         </div>
       </section>
       <section className="wrap pad steps">
-        <div>
+        <div className="split">
           <h2>Who reaches out to your subcontractors and trade partners?</h2>
           <p className="lead">
             Your compliance account manager does. You’ll know who to call if you have a question about a job.
@@ -111,7 +111,7 @@ export default function HowItWorksPage() {
           </div>
         </div>
       </section>
-      <section className="wrap pad duo files" id="files">
+      <section className="wrap pad index files" id="files">
         <div className="copy-column">
           <h2>What’s still outstanding?</h2>
           <p>
