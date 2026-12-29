@@ -3,7 +3,7 @@ import LegalArticle, { type LegalSection } from "@/components/legal-article";
 
 // TODO: have counsel review before publishing. Assumptions to confirm are
 // listed in the commit message and at the bottom of this file.
-const UPDATED = "January 5, 2027";
+const UPDATED = "December 29, 2026";
 const CONTACT = "service@midpointverified.com";
 const ADDRESS = "111 E Monroe Ave, Buckeye, AZ 85396";
 
