@@ -388,7 +388,7 @@ function StandaloneStep({
         {callout && (
           <div className="rounded-lg border border-border/30 bg-card/50 p-5 mt-4">
             <p className="text-sm text-foreground/80 leading-relaxed">
-              <span className="font-medium">&cularr;</span> {callout}
+              {callout}
             </p>
           </div>
         )}
