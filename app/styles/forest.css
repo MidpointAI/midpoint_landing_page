@@ -1,0 +1,925 @@
+/* The Forest & Cream edition reuses the existing markup, routes and photo controls. */
+:root[data-site] {
+  /* Forest & Cream. Change a color here and it changes everywhere. */
+  --lime: #c7d2ae; /* soft sage used for accents on dark panels */
+  --brand-lime: #c9ff64; /* the logo lime, used only for the footer mark */
+  --deep: #344f3e;
+  --dark: #1e2c25;
+  --pine: #1e382c;
+  --sage: #eeeee5;
+  --mist: #d5d5c9;
+  --ink: #232923;
+  --cream: #f9f8f3;
+  --copy: #485047;
+  --quiet: #c7d2ae;
+  --button: #344f3e;
+  --buttonInk: #fffef7;
+  --buttonHover: #1e382c;
+  --buttonHoverInk: #fffef7;
+  --hero: #1e2c25;
+  --ease: cubic-bezier(0.2, 0.7, 0.25, 1);
+  /* Gelasio has the same proportions as Georgia, so every visitor sees the
+     same headline whether or not Georgia is installed. */
+  --serif: var(--font-gelasio), Georgia, serif;
+  --sans: var(--font-dm-sans), Arial, sans-serif;
+  --mark-olive: #526a42;
+  --moss: #526346;
+  --caption: #5d6257;
+  --paper-light: #fffefa;
+  --pale-green: #e4e7d8;
+  --light-ink: #faf7ed;
+  --light-copy: #d7d9ce;
+  --border-dark: #4f594f;
+  --width: min(89%, 1460px);
+  --gutter: 5.5vw;
+  --space: clamp(80px, 8.3vw, 144px);
+  --bar: 86px;
+  font-synthesis: style;
+  -webkit-font-smoothing: antialiased;
+}
+:root[data-site] body {
+  font: 400 1rem/1.55 var(--sans);
+  letter-spacing: -0.012em;
+}
+:root[data-site] .wrap {
+  width: var(--width);
+}
+:root[data-site] ::selection {
+  background: #dce4b9;
+  color: #171d16;
+}
+:root[data-site] :is(h1, h2, h3, blockquote) {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.046em;
+  line-height: 1.06;
+}
+:root[data-site] h1:where(:not(.mp-intake *)) {
+  font-size: min(5.75vw, 6rem);
+  letter-spacing: -0.057em;
+  line-height: 0.997;
+}
+:root[data-site] h2:where(:not(.mp-intake *)) {
+  font-size: clamp(2.75rem, 4.25vw, 4.95rem);
+  text-wrap: balance;
+}
+:root[data-site] h3:where(:not(.mp-intake *)) {
+  font-size: clamp(1.6rem, 2vw, 2.12rem);
+  line-height: 1.17;
+  letter-spacing: -0.033em;
+}
+:root[data-site] .result blockquote {
+  font-size: clamp(1.84rem, 2.65vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.033em;
+}
+:root[data-site] em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--moss);
+}
+:root[data-site] .on-dark {
+  background: var(--dark);
+  color: var(--light-ink);
+}
+:root[data-site] :is(.cap, .kicker, .paperhead) {
+  font: 600 0.735rem/1.45 var(--sans);
+  color: var(--moss);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+:root[data-site] .kicker {
+  gap: 15px;
+  margin-bottom: 24px;
+}
+:root[data-site] .kicker::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 1px;
+  flex: none;
+  background: currentColor;
+}
+:root[data-site] .on-dark:where(:not(.hero, .site-head, .subhero)) :is(em, .cap, .kicker, .textlink) {
+  color: var(--lime);
+}
+:root[data-site] .on-dark :is(.lead, .copy-column p, .result p) {
+  color: var(--light-copy);
+}
+:root[data-site] :is(.copy-column p, .lead, .steps p, .thirds p, .faq details p) {
+  color: var(--copy);
+  font-size: clamp(1.07rem, 1.34vw, 1.32rem);
+  line-height: 1.61;
+  letter-spacing: -0.016em;
+}
+:root[data-site] .copy-column .byline {
+  color: var(--ink);
+  font-size: 1rem;
+}
+:root[data-site] .btn,
+:root[data-site] .on-dark .btn:not(.black) {
+  background: var(--button);
+  color: var(--buttonInk);
+  border: 1px solid var(--button);
+  border-radius: 3px;
+  box-shadow: none;
+  min-height: 55px;
+  padding: 0 24px;
+  font: 550 1rem/1.2 var(--sans);
+  gap: 20px;
+  transition:
+    background 0.24s,
+    border-color 0.24s,
+    transform 0.24s;
+}
+:root[data-site] .btn:hover,
+:root[data-site] .on-dark .btn:not(.black):hover {
+  background: var(--buttonHover);
+  border-color: var(--buttonHover);
+  color: var(--buttonHoverInk);
+  transform: translateY(-1px);
+}
+:root[data-site] .textlink {
+  font-weight: 550;
+  font-size: 1rem;
+  border: none;
+  padding-bottom: 3px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 56%, transparent);
+}
+:root[data-site] .textlink:hover {
+  text-decoration-color: currentColor;
+}
+:root[data-site] :is(.hero, .subhero, .site-head) :focus-visible {
+  outline-color: var(--moss);
+}
+
+/* Paper masthead, two-tone wordmark and centered signature. */
+:root[data-site] body .site-head.on-dark {
+  background: var(--cream);
+  color: var(--ink);
+  border-color: var(--mist);
+  margin: 0;
+}
+:root[data-site] .site-head.scrolled {
+  box-shadow: 0 4px 18px #1f2d2110;
+}
+:root[data-site] .site-head .brand {
+  --word: var(--ink);
+  --mark: var(--mark-olive);
+  align-items: center;
+  gap: 7px;
+}
+:root[data-site] .brand .logo {
+  width: clamp(155px, 12.1vw, 191px);
+  height: auto;
+}
+:root[data-site] .brand span {
+  font: italic clamp(0.91rem, 1.13vw, 1.06rem)/1 var(--serif);
+  margin: 0;
+  letter-spacing: 0.014em;
+  color: var(--deep);
+  align-self: center;
+}
+:root[data-site] .navigation {
+  gap: 18px;
+}
+:root[data-site] .navigation nav {
+  gap: clamp(20px, 2.1vw, 43px);
+}
+:root[data-site] .navigation :is(nav a, .login) {
+  font: 500 0.97rem/1.4 var(--sans);
+  letter-spacing: -0.012em;
+}
+:root[data-site] .navigation :is(nav a, .login):is(:hover, [aria-current]) {
+  color: var(--moss);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+:root[data-site] .site-head .head-actions .btn {
+  min-height: 46px;
+  padding: 0 19px;
+  gap: 16px;
+  font-size: 0.945rem;
+}
+:root[data-site] .toggle i {
+  background: var(--deep);
+}
+:root[data-site] .expanded nav {
+  background: var(--cream);
+  border-color: var(--mist);
+  box-shadow: 0 15px 18px #1f2d2110;
+}
+:root[data-site] .expanded nav a {
+  color: var(--ink);
+  border-color: var(--mist);
+  font-size: 1.2rem;
+}
+:root[data-site] .campaign {
+  position: static;
+  background: var(--pale-green);
+  text-align: center;
+  padding: 9px 5.5%;
+}
+
+/* The original two-column opening spread. The current copy and all three images stay in place. */
+:root[data-site] :is(.hero, .subhero).on-dark {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4.75%;
+  row-gap: 12px;
+  align-items: center;
+  width: var(--width);
+  margin-inline: auto;
+  padding: clamp(34px, 3.3vw, 62px) 0 clamp(30px, 3vw, 57px);
+  background: var(--cream);
+  color: var(--ink);
+  overflow: visible;
+}
+:root[data-site] :is(.heroInner, .hero-foot) {
+  display: contents;
+}
+:root[data-site] :is(.lead-in, .subhero .wrap) {
+  grid-area: 1/1;
+  min-width: 0;
+  width: 100%;
+  padding: 0 0 12px;
+  margin: 0;
+}
+:root[data-site] :is(.hero, .subhero) .kicker {
+  color: var(--moss);
+  font-size: clamp(0.685rem, 0.84vw, 0.855rem);
+  letter-spacing: 0.142em;
+  line-height: 1.45;
+  max-width: none;
+  margin-bottom: clamp(20px, 1.85vw, 32px);
+  text-wrap: balance;
+}
+:root[data-site] :is(.hero, .subhero) h1 {
+  font: 400 min(5.75vw, 6rem)/0.997 var(--serif);
+  letter-spacing: -0.057em;
+  max-width: none;
+}
+:root[data-site] .hero.on-dark h1 em {
+  letter-spacing: -0.059em;
+  color: var(--moss);
+}
+:root[data-site] :is(.hero, .subhero) p {
+  font-size: clamp(1.06rem, 1.23vw, 1.3rem);
+  line-height: 1.51;
+  letter-spacing: -0.016em;
+  color: var(--copy);
+  max-width: 31em;
+  margin-top: clamp(20px, 1.55vw, 27px);
+}
+:root[data-site] .hero-actions {
+  flex-wrap: wrap;
+  gap: clamp(22px, 2.1vw, 40px);
+  margin-top: clamp(24px, 2.02vw, 36px);
+}
+:root[data-site] .watch {
+  color: var(--deep);
+  gap: 9px;
+  font-weight: 600;
+}
+:root[data-site] .videoLabel {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-color: #344f3e95;
+}
+:root[data-site] .watch:hover .videoLabel {
+  text-decoration-color: currentColor;
+}
+:root[data-site] .watch .round {
+  width: 31px;
+  height: 31px;
+  border-color: currentColor;
+}
+:root[data-site] .watch:hover .round {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--cream);
+}
+:root[data-site] .watch small {
+  color: var(--caption);
+  margin-left: 0;
+}
+:root[data-site] :is(.scenery, .subhero > img) {
+  grid-area: 1/2;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  align-self: stretch;
+  min-height: clamp(512px, 40.7vw, 692px);
+  height: auto;
+  z-index: 0;
+  overflow: hidden;
+  background: #c7baa9;
+  filter: none;
+  object-fit: cover;
+}
+:root[data-site] .subhero > img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+}
+:root[data-site] .subhero .wrap {
+  min-height: clamp(435px, 34vw, 620px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+:root[data-site] .subhero h1 {
+  font-size: min(5.55vw, 5.8rem);
+  text-wrap: balance;
+}
+:root[data-site] .scenery::after,
+:root[data-site] .subhero::before {
+  display: none;
+}
+:root[data-site] .hero .shot {
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  mask-image: none;
+}
+:root[data-site] .hero .shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 46% 50%;
+  filter: none;
+  transform: scale(1.05);
+  transform-origin: 50% 50%;
+  transition: transform 1.25s cubic-bezier(0.18, 0.68, 0.28, 1);
+  animation: none;
+}
+:root[data-site] .hero .shot.current img {
+  transform: scale(1);
+}
+:root[data-site] .hero .shot:nth-child(2) img {
+  object-position: 52% 50%;
+}
+:root[data-site] .hero .shot:nth-child(3) img {
+  object-position: 54% 48%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-site] .hero .shot:first-child.current img {
+    animation: forest-arrive 1.88s cubic-bezier(0.2, 0.6, 0.18, 1);
+  }
+  @keyframes forest-arrive {
+    from {
+      transform: scale(1.045);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+}
+:root[data-site] .hero .scroll-link {
+  grid-area: 2/1;
+  justify-self: start;
+  color: var(--moss);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  gap: 10px;
+  border: none;
+  width: auto;
+  height: 38px;
+  border-radius: 0;
+}
+:root[data-site] .scroll-link svg {
+  color: currentColor;
+}
+:root[data-site] .slide-controls {
+  grid-area: 2/2;
+  justify-self: stretch;
+  gap: 13px;
+  color: var(--moss);
+  font: italic 1.04rem/1 var(--serif);
+}
+:root[data-site] .line-meter {
+  height: 1px;
+  width: 64px;
+  background: #b4b8ab;
+}
+:root[data-site] .line-meter i {
+  background: var(--deep);
+}
+:root[data-site] .shot-count {
+  margin-right: auto;
+  color: var(--caption);
+}
+:root[data-site] .slide-controls .round {
+  color: var(--ink);
+  width: 39px;
+  height: 39px;
+  border: none;
+  border-radius: 0;
+}
+:root[data-site] .slide-controls .round:hover {
+  background: var(--sage);
+}
+:root[data-site] .slide-controls .round svg {
+  width: 23px;
+  height: 23px;
+}
+
+/* Editorial spreads and the current service pages. */
+:root[data-site] .intro {
+  border-top: 1px solid var(--mist);
+}
+:root[data-site] .introcopy p {
+  font-size: clamp(1.14rem, 1.55vw, 1.56rem);
+  line-height: 1.55;
+  letter-spacing: -0.022em;
+  color: var(--copy);
+}
+:root[data-site] .soft {
+  border-block: 1px solid var(--mist);
+}
+:root[data-site] :is(.paper, .screen, .mp-sheet) {
+  border: 1px solid #d2d2c7;
+  background: var(--paper-light);
+  box-shadow: 0 16px 42px -34px #2837244a;
+}
+:root[data-site] .paper h3 {
+  font-size: clamp(1.8rem, 2.4vw, 2.7rem);
+  line-height: 1.12;
+}
+:root[data-site] .paper mark {
+  color: inherit;
+  background: linear-gradient(0deg, transparent 0 5%, #e6eacb 5% 61%, transparent 61%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+:root[data-site] .finding {
+  border-top: none;
+  padding: 0 0 0 20px;
+  border-left: 2px solid #849469;
+}
+:root[data-site] .case-tabs {
+  border-color: var(--mist);
+}
+:root[data-site] .case-tabs button {
+  font-weight: 550;
+  font-size: 0.975rem;
+  padding-bottom: 9px;
+}
+:root[data-site] .case-tabs button::after {
+  height: 1px;
+}
+:root[data-site] .case-tabs button[aria-pressed="true"] {
+  color: var(--ink);
+}
+:root[data-site] .result p {
+  color: var(--light-copy);
+}
+:root[data-site] :is(.faq details, .steps li, .thirds > div) {
+  border-color: var(--mist);
+}
+:root[data-site] .faq summary {
+  font: 550 1.095rem/1.38 var(--sans);
+  letter-spacing: -0.023em;
+  padding-block: 19px;
+}
+:root[data-site] .faq details p {
+  font-size: 1.04rem;
+  line-height: 1.6;
+}
+:root[data-site] .faq summary::after {
+  font-size: 1.6rem;
+  color: var(--moss);
+}
+:root[data-site] .steps li::before {
+  font: italic 1.25rem/1.15 var(--serif);
+  color: var(--moss);
+}
+:root[data-site] .steps .textlink {
+  line-height: 1.4;
+  text-align: left;
+}
+:root[data-site] .folio h1 {
+  font-size: min(6.25vw, 6.6rem);
+  max-width: 14ch;
+  text-wrap: balance;
+}
+:root[data-site] .listen > * {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  border-color: var(--border-dark);
+}
+:root[data-site] .people h2 {
+  font-size: clamp(1.5rem, 2.04vw, 2.24rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+:root[data-site] .people .role {
+  font-weight: 550;
+  color: var(--moss);
+}
+:root[data-site] .people p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+:root[data-site] .closing {
+  background: var(--pale-green);
+}
+:root[data-site] .closing .wrap {
+  padding-block: clamp(66px, 7vw, 124px);
+  gap: 40px;
+}
+:root[data-site] .closing h2 {
+  max-width: 22ch;
+  font-size: clamp(2.75rem, 4.25vw, 4.95rem);
+}
+:root[data-site] .closing p {
+  color: var(--copy);
+}
+:root[data-site] footer.on-dark {
+  background: var(--dark);
+}
+:root[data-site] footer .brand {
+  --word: var(--light-ink);
+  --mark: var(--brand-lime);
+  align-items: center;
+  gap: 7px;
+}
+:root[data-site] footer .brand span {
+  color: var(--lime);
+}
+:root[data-site] footer .foot-base {
+  color: #bec6b9;
+  border-color: var(--border-dark);
+}
+:root[data-site] footer :is(a:not(.brand), button):hover {
+  color: var(--light-ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+:root[data-site] .mp-book {
+  background: var(--sage);
+}
+:root[data-site] .mp-intake .subhead {
+  font-weight: 400;
+  letter-spacing: -0.052em;
+  line-height: 1.025;
+}
+:root[data-site] .mp-intake :is(h2, h3, summary) {
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.036em;
+}
+:root[data-site] .mp-intake .mp-intro > p:not(.kicker) {
+  color: var(--copy);
+}
+:root[data-site] .mp-intake .kicker {
+  color: var(--moss);
+}
+:root[data-site] .mp-intake :is(input:not([type="checkbox"]), textarea) {
+  background: #fff;
+  border: 1px solid #9aa193;
+  border-radius: 3px;
+}
+:root[data-site] .mp-intake .mp-phone {
+  color: var(--deep);
+}
+:root[data-site] .brief :is(h1, h2) {
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+:root[data-site] .brief h1 {
+  font-size: clamp(34px, 5.4vw, 58px);
+}
+:root[data-site] .brief h2 {
+  font-size: clamp(26px, 3.5vw, 36px);
+}
+:root[data-site] .brief-brand span {
+  font-style: italic;
+  font-family: var(--serif);
+  color: var(--lime);
+}
+
+@media (min-width: 1660px) {
+  :root[data-site] :is(.hero, .subhero).on-dark {
+    column-gap: 6%;
+  }
+}
+@media (max-width: 1200px) {
+  :root[data-site] .navigation :is(nav a, .login) {
+    font-size: 0.89rem;
+  }
+  :root[data-site] :is(.navigation, .navigation nav, .head-actions) {
+    gap: 16px;
+  }
+  :root[data-site] .site-head .head-actions .btn {
+    padding-inline: 15px;
+    gap: 10px;
+    font-size: 0.895rem;
+  }
+  :root[data-site] .hero .scenery {
+    min-height: clamp(452px, 43.8vw, 538px);
+  }
+  :root[data-site] :is(.hero, .subhero) .kicker {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    gap: 10px;
+  }
+  :root[data-site] :is(.hero, .subhero) p {
+    font-size: 1.035rem;
+  }
+  :root[data-site] .hero-actions {
+    gap: 18px;
+  }
+  :root[data-site] .hero.on-dark .hero-actions .btn {
+    min-height: 50px;
+    padding-inline: 17px;
+    font-size: 0.93rem;
+    gap: 11px;
+  }
+  :root[data-site] .watch {
+    font-size: 0.93rem;
+  }
+  :root[data-site] .watch small {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  :root[data-site] {
+    --bar: 78px;
+    --space: clamp(66px, 8vw, 80px);
+  }
+  :root[data-site] :is(.hero, .subhero).on-dark {
+    column-gap: 4%;
+  }
+  :root[data-site] .hero .scenery {
+    min-height: 470px;
+  }
+  :root[data-site] .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 17px;
+    margin-top: 23px;
+  }
+  :root[data-site] :is(.hero, .subhero) .kicker {
+    font-size: 0.625rem;
+    max-width: 32em;
+  }
+  :root[data-site] :is(.hero, .subhero) .kicker::before {
+    width: 22px;
+  }
+  :root[data-site] :is(.hero, .subhero) p {
+    font-size: 1.015rem;
+    margin-top: 18px;
+  }
+  :root[data-site] .people h2 {
+    font-size: 1.8rem;
+  }
+  :root[data-site] .closing h2 {
+    font-size: 2.75rem;
+  }
+}
+@media (max-width: 820px) {
+  :root[data-site] .folio h1 {
+    font-size: min(8.75vw, 4.85rem);
+    max-width: 17ch;
+  }
+  :root[data-site] .closing .wrap {
+    gap: 25px;
+  }
+}
+@media (max-width: 700px) {
+  :root[data-site] {
+    --bar: 74px;
+    --space: 58px;
+  }
+  :root[data-site] .site-head .brand {
+    gap: 6px;
+  }
+  :root[data-site] .site-head .brand .logo {
+    width: 134px;
+  }
+  :root[data-site] .site-head .brand span {
+    font-size: 0.805rem;
+    letter-spacing: 0.006em;
+  }
+  :root[data-site] :is(.navigation, .head-actions) {
+    gap: 10px;
+  }
+  :root[data-site] .site-head .head-actions .btn {
+    padding-inline: 13px;
+    min-height: 41px;
+    gap: 7px;
+    font-size: 0.845rem;
+  }
+  :root[data-site] :is(.hero, .subhero).on-dark {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 36px 22px;
+    row-gap: 0;
+  }
+  :root[data-site] :is(.lead-in, .subhero .wrap) {
+    min-height: 0;
+    padding: 0;
+  }
+  :root[data-site] :is(.hero, .subhero) h1 {
+    font-size: min(12.05vw, 5.12rem);
+    letter-spacing: -0.055em;
+  }
+  :root[data-site] :is(.hero, .subhero) .kicker {
+    font-size: clamp(0.63rem, 2.6vw, 0.745rem);
+    letter-spacing: 0.11em;
+    max-width: 34em;
+    margin-bottom: 22px;
+    line-height: 1.5;
+  }
+  :root[data-site] :is(.hero, .subhero) p {
+    font-size: 1.04rem;
+    line-height: 1.49;
+    margin-top: 20px;
+  }
+  :root[data-site] .hero-actions {
+    flex-direction: row;
+    gap: 16px 20px;
+    align-items: center;
+    margin-top: 26px;
+  }
+  :root[data-site] .hero.on-dark .hero-actions .btn {
+    min-height: 51px;
+    padding-inline: 17px;
+    gap: 12px;
+  }
+  :root[data-site] :is(.hero .scenery, .subhero > img) {
+    grid-area: 2/1;
+    position: relative;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 1.24;
+    margin-top: 32px;
+    align-self: start;
+    inset: auto;
+  }
+  :root[data-site] .hero .scroll-link {
+    grid-area: 3/1;
+    width: 38px;
+    height: 40px;
+    gap: 0;
+    font-size: 0;
+    z-index: 1;
+    margin-top: 10px;
+  }
+  :root[data-site] .slide-controls {
+    grid-area: 3/1;
+    margin: 10px 0 0 50px;
+    gap: 10px;
+  }
+  :root[data-site] .subhero .wrap .btn {
+    min-height: 50px;
+    padding-inline: 20px;
+  }
+  :root[data-site] .folio h1 {
+    font-size: clamp(2.8rem, 10.4vw, 4.5rem);
+  }
+  :root[data-site] h2:where(:not(.mp-intake *)) {
+    font-size: clamp(2.2rem, 8.9vw, 3.05rem);
+  }
+  :root[data-site] .case-tabs {
+    gap: 15px;
+  }
+  :root[data-site] .case-tabs button {
+    font-size: 0.88rem;
+  }
+  :root[data-site] :is(.copy-column p, .lead, .steps p, .thirds p) {
+    font-size: 1.04rem;
+    line-height: 1.49;
+  }
+  :root[data-site] .people h2 {
+    font-size: 1.55rem;
+  }
+  :root[data-site] .closing h2 {
+    font-size: 2.5rem;
+  }
+  :root[data-site] .closing .wrap {
+    padding-block: 59px;
+  }
+}
+@media (max-width: 480px) {
+  :root[data-site] .watch {
+    font-size: 0;
+    gap: 0;
+  }
+  :root[data-site] .hero .watch::after {
+    font-size: 0.88rem;
+  }
+  :root[data-site] .people h2 {
+    font-size: 1.82rem;
+  }
+  :root[data-site] .mp-intake form .btn {
+    padding: 10px 16px;
+    white-space: normal;
+  }
+}
+@media (max-width: 445px) {
+  :root[data-site] .site-head .brand .logo {
+    width: 115px;
+  }
+  :root[data-site] .site-head .brand span {
+    font-size: 0.714rem;
+    letter-spacing: 0;
+  }
+  :root[data-site] .site-head .head-actions .btn svg {
+    display: none;
+  }
+  :root[data-site] .site-head .head-actions .btn {
+    font-size: 0.797rem;
+    padding-inline: 11px;
+  }
+  :root[data-site] .hero-actions {
+    gap: 14px;
+  }
+  :root[data-site] .hero.on-dark .hero-actions .btn {
+    font-size: 0.86rem;
+    padding-inline: 13px;
+    gap: 9px;
+  }
+}
+@media (max-width: 375px) {
+  :root[data-site] .navigation.wrap {
+    width: 93%;
+    gap: 6px;
+  }
+  :root[data-site] .head-actions {
+    gap: 6px;
+  }
+  :root[data-site] .site-head .brand .logo {
+    width: 101px;
+  }
+  :root[data-site] .site-head .brand span {
+    font-size: 0.655rem;
+    letter-spacing: -0.012em;
+  }
+  :root[data-site] .site-head .head-actions .btn {
+    font-size: 0.74rem;
+    padding-inline: 8px;
+  }
+  :root[data-site] .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  :root[data-site] .case-tabs {
+    gap: 11px;
+  }
+  :root[data-site] .case-tabs button {
+    font-size: 0.81rem;
+  }
+  :root[data-site] .line-meter {
+    width: 39px;
+  }
+}
+@media print {
+  :root[data-site] .brief h1 {
+    font-size: 28pt;
+  }
+  :root[data-site] .brief h2 {
+    font-size: 17pt;
+  }
+  :root[data-site] .brief .brief-close .btn {
+    font-size: 0;
+    min-height: 0;
+    padding: 10pt 14pt;
+  }
+}
+
+:root[data-site] .field-reader h2 {
+  font-size: clamp(2.1rem, 5.5vw, 3.2rem);
+  line-height: 1.08;
+}
+:root[data-site] .field-reader h3 {
+  font-size: clamp(1.45rem, 3.4vw, 1.8rem);
+}
+:root[data-site] .field-reader :is(.copy-column p, .steps p) {
+  font-size: clamp(1.01rem, 2.7vw, 1.13rem);
+  line-height: 1.56;
+}
+@media (min-width: 1001px) and (max-width: 1190px) {
+  :root[data-site] .navigation.wrap {
+    width: 96%;
+  }
+  :root[data-site] .navigation nav {
+    gap: 12px;
+  }
+  :root[data-site] .navigation :is(nav a, .login) {
+    font-size: 0.835rem;
+  }
+  :root[data-site] .navigation .head-actions .btn {
+    padding-inline: 10px;
+    font-size: 0.85rem;
+  }
+}

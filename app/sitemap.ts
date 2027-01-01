@@ -1,71 +1,22 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+
+const PAGES: [path: string, priority: number][] = [
+  ["", 1],
+  ["/how-it-works", 0.9],
+  ["/pricing", 0.9],
+  ["/book", 0.9],
+  ["/resources", 0.8],
+  ["/team", 0.7],
+  ["/one-pager", 0.7],
+  ["/resources/proper-risk-transfer", 0.7],
+  ["/privacy", 0.3],
+  ["/terms", 0.3],
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://midpointverified.com";
-
-  // Static pages
-  const staticPages = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/how-it-works`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/customers`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/resources`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/one-pager`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/resources/proper-risk-transfer`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/pricing/how-it-works`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: new Date(),
-      changeFrequency: "yearly" as const,
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: new Date(),
-      changeFrequency: "yearly" as const,
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    },
-  ];
-
-  return staticPages;
+  return PAGES.map(([path, priority]) => ({
+    url: `https://midpointverified.com${path}`,
+    lastModified: new Date(),
+    priority,
+  }));
 }

@@ -2,6 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  async redirects() {
+    return [
+      { source: "/contact", destination: "/book", permanent: true },
+      { source: "/customers", destination: "/#customer-stories", permanent: true },
+      { source: "/pricing/how-it-works", destination: "/pricing", permanent: true },
+      { source: "/brief", destination: "/one-pager", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
@@ -30,8 +38,7 @@ const nextConfig: NextConfig = {
           // Permissions Policy - restrict browser features
           {
             key: "Permissions-Policy",
-            value:
-              "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+            value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
           },
           // Strict Transport Security (HTTPS only)
           {

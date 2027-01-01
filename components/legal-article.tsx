@@ -30,14 +30,14 @@ export default function LegalArticle({
             {sections.map((s, i) => (
               <li key={s.id}>
                 <a href={`#${s.id}`} className="text-muted-foreground hover:text-primary transition-colors">
-                  <span className="font-mono text-xs text-muted-foreground/60 mr-2">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-xs text-muted-foreground mr-2">{String(i + 1).padStart(2, "0")}</span>
                   {s.title}
                 </a>
               </li>
             ))}
           </ol>
         </nav>
-        <div className="space-y-12 [&_p]:text-muted-foreground [&_p]:leading-relaxed [&_li]:text-muted-foreground [&_li]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_p+p]:mt-4 [&_p+ul]:mt-4 [&_ul+p]:mt-4 [&_a]:text-primary [&_a]:underline-offset-4 hover:[&_a]:underline">
+        <div className="space-y-12 [&_p]:text-muted-foreground [&_p]:leading-relaxed [&_li]:text-muted-foreground [&_li]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_p+p]:mt-4 [&_p+ul]:mt-4 [&_ul+p]:mt-4 [&_a]:text-primary [&_section_a]:underline [&_a]:underline-offset-4">
           {sections.map((s) => (
             <section key={s.id} id={s.id} className="scroll-mt-28">
               <h2 className="heading-3 text-foreground mb-4">{s.title}</h2>

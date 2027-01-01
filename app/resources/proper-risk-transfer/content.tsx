@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useTheme } from "next-themes";
 import {
   ShieldCheck,
   AlertTriangle,
@@ -19,15 +18,10 @@ import { Button } from "@/components/ui/button";
 
 export function ProperRiskTransferContent() {
   const [copied, setCopied] = useState(false);
-  const { resolvedTheme } = useTheme();
 
   const handleDownloadPDF = () => {
-    const href =
-      resolvedTheme === "dark"
-        ? "/proper-risk-transfer-dark.pdf"
-        : "/proper-risk-transfer-light.pdf";
     const a = document.createElement("a");
-    a.href = href;
+    a.href = "/proper-risk-transfer-light.pdf";
     a.download = "Proper Risk Transfer – Midpoint.pdf";
     document.body.appendChild(a);
     a.click();
@@ -59,7 +53,7 @@ export function ProperRiskTransferContent() {
   };
 
   return (
-    <div className="min-h-svh bg-background text-foreground">
+    <main className="min-h-svh bg-background text-foreground">
       <section className="section-y">
         <div className="container-prose">
           <div>
@@ -305,7 +299,7 @@ export function ProperRiskTransferContent() {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
 
@@ -394,7 +388,7 @@ function StandaloneStep({
         {callout && (
           <div className="rounded-lg border border-border/30 bg-card/50 p-5 mt-4">
             <p className="text-sm text-foreground/80 leading-relaxed">
-              <span className="font-medium">&cularr;</span> {callout}
+              {callout}
             </p>
           </div>
         )}

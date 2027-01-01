@@ -1,13 +1,14 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Midpoint - Insurance verification for builders";
+export const alt = "Midpoint: Your system says they’re compliant. Are they?";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // Brand tokens as hex (the OG renderer can't read CSS variables).
-const BG = "#0e100c";
-const FG = "#f4f3f0";
-const MUTED = "#a5a5a1";
+const BG = "#1e2c25";
+const FG = "#faf7ed";
+const MUTED = "#d7d9ce";
+const SAGE = "#c7d2ae";
 const ACCENT = "#c9ff64";
 
 export default function OpenGraphImage() {
@@ -48,14 +49,11 @@ export default function OpenGraphImage() {
               letterSpacing: -2,
             }}
           >
-            <div style={{ display: "flex", gap: 18 }}>
-              <span>Trade Partner</span>
-              <span style={{ color: ACCENT }}>Compliance</span>
-            </div>
-            <div style={{ display: "flex" }}>Without the Headache</div>
+            <div style={{ display: "flex" }}>Your system says they’re compliant.</div>
+            <div style={{ display: "flex", color: SAGE }}>Are they?</div>
           </div>
           <div style={{ fontSize: 30, color: MUTED, maxWidth: 900 }}>
-            Insurance verification, off your plate.
+            Managed insurance compliance for general contractors
           </div>
         </div>
         <div style={{ fontSize: 26, color: MUTED }}>midpointverified.com</div>

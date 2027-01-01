@@ -42,7 +42,7 @@ const sections: LegalSection[] = [
         <ul>
           <li>Attempt to gain unauthorized access to any part of the site or the systems behind it.</li>
           <li>Use automated tools to scrape or copy the site&apos;s content, other than search engines indexing public pages.</li>
-          <li>Submit false, misleading, or malicious content through the contact form.</li>
+          <li>Submit false, misleading, or malicious content through this website’s forms.</li>
           <li>Interfere with the site&apos;s operation or with other visitors&apos; use of it.</li>
         </ul>
       </>

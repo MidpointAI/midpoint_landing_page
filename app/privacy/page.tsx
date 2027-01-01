@@ -3,7 +3,7 @@ import LegalArticle, { type LegalSection } from "@/components/legal-article";
 
 // TODO: have counsel review before publishing. Assumptions to confirm are
 // listed in the commit message and at the bottom of this file.
-const UPDATED = "September 8, 2026";
+const UPDATED = "December 29, 2026";
 const CONTACT = "service@midpointverified.com";
 const ADDRESS = "111 E Monroe Ave, Buckeye, AZ 85396";
 
@@ -30,10 +30,10 @@ const sections: LegalSection[] = [
     title: "What we collect",
     body: (
       <>
-        <p><strong className="text-foreground">From website visitors.</strong> If you use the contact form, we collect the name, email address, company, subject, and message you provide. Our hosting provider records standard server logs, including IP address, browser type, and the pages requested. We do not run advertising trackers on this site.</p>
+        <p><strong className="text-foreground">From website visitors.</strong> If you request a consultation, we collect your name, email address, company, any note you add, and any optional answers about your team, software, and insurance processes. Please leave contracts, policy numbers, claim details, and personal records out of that form. Our hosting provider records standard server logs, including IP address, browser type, and the pages requested. We do not run advertising trackers on this site.</p>
         <p><strong className="text-foreground">From clients.</strong> Contact details for the people we work with, your project and subcontractor lists, executed subcontract agreements, and the insurance requirements those agreements set.</p>
         <p><strong className="text-foreground">From subcontractors, agents, and carriers.</strong> Certificates of insurance, policy endorsements, declarations pages, and related correspondence. These documents typically contain business names, policy numbers, coverage limits, effective dates, and the names and contact details of the people who send them.</p>
-        <p><strong className="text-foreground">Stored in your browser.</strong> This site remembers your light or dark theme preference in your browser&apos;s local storage. That value never leaves your device and is not a tracking cookie.</p>
+        <p><strong className="text-foreground">Stored in your browser.</strong> If you arrive through a partner&apos;s link, such as an article or podcast, this site keeps that partner&apos;s name in your browser tab until you close it. If you then request a consultation, we record which partner sent you. We do not set tracking cookies, and we skip this step when your browser sends a Global Privacy Control or Do Not Track signal.</p>
       </>
     ),
   },
@@ -42,7 +42,7 @@ const sections: LegalSection[] = [
     title: "How we use it",
     body: (
       <ul>
-        <li>To respond to enquiries sent through the contact form.</li>
+        <li>To respond to consultation requests, prepare for the call, and see which partners introduced us.</li>
         <li>To perform the service: extracting insurance requirements from agreements, requesting and collecting documents, verifying coverage against those requirements, following up on gaps and expirations, and reporting results to the client.</li>
         <li>To communicate with subcontractors, agents, and carriers about documents that are missing, expiring, or non-compliant.</li>
         <li>To maintain records that support a client&apos;s risk transfer if a claim arises, including for a period after a project ends.</li>
@@ -60,7 +60,7 @@ const sections: LegalSection[] = [
         <ul>
           <li><strong className="text-foreground">Clients.</strong> Compliance status and the underlying documents for the subcontractors on their projects.</li>
           <li><strong className="text-foreground">Subcontractors, agents, and carriers.</strong> The requirements a subcontractor must meet and the status of their documents, so they can respond.</li>
-          <li><strong className="text-foreground">Service providers</strong> that host our systems, deliver email, and store records. Contact-form submissions are delivered through an email service and recorded in a spreadsheet and a team messaging channel we operate.</li>
+          <li><strong className="text-foreground">Service providers</strong> that host our systems, deliver email, and store records. Consultation requests are delivered through an email service and recorded in a spreadsheet and a team messaging channel we operate.</li>
           <li><strong className="text-foreground">Insurance partners.</strong> Where a client has asked us to coordinate with its insurance broker or carrier, we share the information needed to do so.</li>
           <li><strong className="text-foreground">Legal.</strong> When required by law, court order, or to protect the rights and safety of Midpoint, our clients, or others.</li>
         </ul>
@@ -73,7 +73,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>Insurance claims can arrive well after a project closes, and a client&apos;s risk transfer depends on being able to show what coverage was in force on the day of the work. For that reason we keep compliance records, including certificates and endorsements, for the life of the engagement and for at least two years after a project&apos;s completion, or longer if a client&apos;s agreement or applicable law requires it.</p>
-        <p>Contact-form submissions are kept as long as needed to respond and for our business records. Server logs are kept for a limited period for security and troubleshooting.</p>
+        <p>Consultation requests are kept as long as needed to respond and for our business records. Server logs are kept for a limited period for security and troubleshooting.</p>
       </>
     ),
   },
